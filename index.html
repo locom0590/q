@@ -182,6 +182,9 @@ body{
 .rx-cta:active{transform:scale(.985)}
 .rx-cta:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
 .rx-cta small{display:block;font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.18em;margin-top:5px;color:rgba(17,29,51,.72)}
+.rx-cta[disabled]{opacity:.4;cursor:not-allowed;transform:none;background:var(--amber)}
+.rx-cta[disabled]:hover{background:var(--amber)}
+.rx-cta-hint{margin-top:10px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--amber);opacity:.85}
 .rx-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   font-family:var(--disp);font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px;
@@ -473,7 +476,7 @@ function sendStats(payload){
 
 var LEGAL =
   '<p><b>KVKK Aydınlatma Metni — REACTO Reaksiyon Testi</b></p>'+
-  '<p>Test sırasında ad, soyad, e-posta, telefon gibi kimlik veya iletişim bilgisi <b>toplanmaz</b>. Testi oynamak için hiçbir onay vermeniz gerekmez.</p>'+
+  '<p>Test sırasında ad, soyad, e-posta, telefon gibi kimlik veya iletişim bilgisi <b>toplanmaz</b>. Testi başlatabilmek için bu metni okuyup giriş ekranındaki kutuyu işaretlemeniz istenir; bu yalnızca metni okuyup testin tanı amaçlı olmadığını anladığınızı gösterir — kutuyu işaretlemek başlı başına kişisel veri vermeniz anlamına gelmez. Skorunuzu cihazınızda saklamak ve/veya anonim istatistiklere eklemek ise tamamen ayrı, isteğe bağlı onaylardır; aşağıda anlatılır.</p>'+
   '<p><b>Cihazınızda saklama (isteğe bağlı).</b> Yalnızca kutuyu işaretlerseniz en iyi REACTO skorunuz tarayıcınızın yerel depolama alanında, kendi cihazınızda saklanır. Bu veri bize iletilmez. Onayı istediğiniz an bu ekrandaki bağlantıyla geri çekebilirsiniz; geri çektiğinizde saklanan skor da silinir.</p>'+
   '<p><b>Yazı tipleri / yurt dışı aktarım.</b> Bu sayfa görsel kimliği için Google’ın sunucularından (fonts.googleapis.com, fonts.gstatic.com) yazı tipi indirir. Bu bağlantı sayfa açıldığı anda, onayınızdan bağımsız olarak gerçekleşir ve tarayıcınızın IP adresini Google’a iletir. Amaç veri toplamak değil, yazı tipi dosyasını indirmektir; ancak teknik olarak bir yurt dışı aktarımıdır ve bu nedenle burada açıkça belirtilir.</p>'+
   '<p><b>Meydan okuma bağlantısı.</b> Oluşturduğunuz bağlantıda yalnızca yazdığınız takma ad ve skorunuz taşınır. Bu bilgiler Locomotion’a iletilmez ve saklanmaz; bağlantı sizin cihazınızda üretilir, kiminle paylaşacağınıza siz karar verirsiniz. Takma ad zorunlu değildir ve gerçek adınız olmak zorunda değildir.</p>'+
@@ -701,10 +704,14 @@ function showIntro(){
         : '2 deneme, sonra 7 ölçüm turu. Yaklaşık 40 saniye.')+'</p>'+
       '<p class="rx-key"><span class="rx-swatch w-red"></span>Ekran <b class="c-red">kırmızıyken</b> bekle;<br>'+
         '<span class="rx-swatch w-amb"></span><b class="c-amb">amber</b> renge döndüğü an dokun.</p>'+
-      '<button class="rx-cta" id="rxStart">Başla →<small>'+PRACT+' DENEME + '+TOTAL+' TUR · ~40 SANİYE</small></button>'+
-      '<p class="rx-disclaim">Eğlence ve merak amaçlıdır; tanı koymaz. Testi oynamak için hiçbir bilgi vermen veya onay işaretlemen gerekmiyor. '+
-        '<a href="#" id="rxLegalLink">Aydınlatma metni</a>'+
-        (best?' · En iyi skorun: <b>'+best+'</b>':'')+'</p>'+
+      '<div class="rx-keep" id="rxGate">'+
+        '<label><input type="checkbox" id="rxGateCk"><span>Aydınlatma metnini okudum ve anladım; testin tanı amaçlı olmadığını biliyorum.'+
+          '<small>Kutuyu işaretlemek kişisel bilgi vermen anlamına gelmez — test; ad, iletişim gibi hiçbir bilgi toplamaz. <a href="#" id="rxLegalLink">Aydınlatma metnini aç</a></small></span></label>'+
+      '</div>'+
+      '<p class="rx-cta-hint" id="rxGateHint">↑ Devam etmek için yukarıdaki kutuyu işaretle.</p>'+
+      '<button class="rx-cta" id="rxStart" disabled>Başla →<small>'+PRACT+' DENEME + '+TOTAL+' TUR · ~40 SANİYE</small></button>'+
+      '<p class="rx-disclaim">Eğlence ve merak amaçlıdır; tanı koymaz.'+
+        (best?' En iyi skorun: <b>'+best+'</b>':'')+'</p>'+
       '<details class="rx-fold" id="rxRules">'+
         '<summary>NASIL OYNANIR ↓</summary>'+
         '<ul class="rx-steps">'+
@@ -727,9 +734,21 @@ function showIntro(){
       '<div class="rx-legal" id="rxLegalBox" style="display:none">'+LEGAL+'</div>'+
     '</div>';
 
+  /* Onay kapısı: kutu her seferinde BOŞ gelir (önceki oturumda onay verilmiş
+     olsa bile otomatik işaretlenmez) ve işaretlenmeden "Başla" tıklanamaz. */
   var startBtn=document.getElementById('rxStart');
+  var gateCk=document.getElementById('rxGateCk'), gateHint=document.getElementById('rxGateHint');
+  function syncGate(){
+    startBtn.disabled=!gateCk.checked;
+    gateHint.style.display=gateCk.checked?'none':'block';
+  }
+  syncGate();
+  gateCk.addEventListener('change',syncGate);
+  content.querySelector('.rx-intro').addEventListener('pointerdown',function(e){ e.stopPropagation(); });
+
   startBtn.addEventListener('click',function(e){
     e.stopPropagation();
+    if(!gateCk.checked) return;               /* düğme zaten disabled, bu yalnız ek güvence */
     beep(1,0.01,0.001);                       /* ses bağlamını kullanıcı hareketiyle aç */
     times=[]; earlyFlags=[]; earlyCount=0; roundsDone=0;
     practiceMode=PRACT>0; practiceIndex=0;
@@ -744,7 +763,7 @@ function showIntro(){
     if(show) b.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
   main.scrollTop=0;
-  announce(hotseat?'Sıra ikinci oyuncuda.':'REACTO reaksiyon testi. Başlamak için Başla düğmesine bas.');
+  announce((hotseat?'Sıra ikinci oyuncuda. ':'REACTO reaksiyon testi. ')+'Başlamak için önce aydınlatma metni kutusunu işaretle, sonra Başla düğmesine bas.');
 }
 
 function countdown(from,label){
