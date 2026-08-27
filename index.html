@@ -63,6 +63,8 @@
   --red:#E8837E;               /* TEK kırmızı jeton (eskiden 4 farklı ton vardı) */
   --red-bg:#2E1620;
   --green:#93D8A0;
+  --blue:#8FA8E8;               /* TEMPO'nun kimliği           7.4:1 */
+  --violet:#C39BEB;             /* RADAR'ın kimliği            7.6:1 */
 
   --t2:#A3AEC2;                /* ikincil metin              6.9:1 */
   --t3:#8792A6;                /* üçüncül, yalnız 16px+      4.8:1 */
@@ -329,6 +331,97 @@ body{
 .rx-toast.is-show{opacity:1}
 .rx-toast.is-bad{background:var(--red);color:#2A0E10}
 
+/* ---------- DUR-GİT: yeşil (git) / kırmızı (dur) durumları ----------
+   REACTO'nun amber "is-go" mantığıyla aynı, iki ayrı renk için — kart olarak
+   tek dosyaya, mevcut is-go kurallarına dokunmadan ekleniyor. */
+.rx-app.is-ggo{background:var(--green);transition:none}
+.rx-app.is-ggo::before{background-image:radial-gradient(rgba(17,29,51,.10) 1px,transparent 1px)}
+.rx-app.is-gno{background:linear-gradient(160deg,#33192A 0%,#2A1420 55%,#3A1D2C 100%)}
+.rx-app.is-ggo .rx-title{color:rgba(17,29,51,.7)}
+.rx-app.is-ggo .rx-foot{color:rgba(17,29,51,.55)}
+.rx-app.is-ggo .rx-mute{border-color:rgba(17,29,51,.35);color:var(--ink)}
+.rx-stage.is-ggo{background:transparent;border-color:transparent;color:var(--ink);transition:none}
+.rx-stage.is-ggo .rx-eyebrow{color:rgba(17,29,51,.7)}
+.rx-stage.is-ggo p{color:rgba(17,29,51,.8)}
+.rx-stage.is-ggo .rx-ms.is-live{color:rgba(17,29,51,.55)}
+.rx-stage.is-ggo .rx-ms i{color:rgba(17,29,51,.6)}
+.rx-stage.is-ggo .rx-dot{background:rgba(17,29,51,.22)}
+.rx-stage.is-ggo .rx-dot.is-done{background:var(--ink)}
+.rx-stage.is-ggo .rx-dot.is-early{background:rgba(17,29,51,.5)}
+.rx-stage.is-gno,.rx-stage.is-gearly{background:rgba(232,131,126,.16);border-color:var(--red)}
+.rx-stage.is-gno .rx-word.now{color:var(--bone)}   /* kırmızı koyu zemin: is-go ailesinin ink rengini burada değil, açık metni kullan */
+.rx-key .c-grn{color:var(--green);font-weight:500}
+.rx-swatch.w-grn{background:var(--green)}
+@media (min-width:940px){
+  .rx-app.is-ggo .rx-brand .mark{color:var(--ink)}
+  .rx-app.is-ggo .rx-brand .mark em{color:rgba(17,29,51,.55)}
+  .rx-app.is-ggo .rx-brand .tag,.rx-app.is-ggo .rx-brand li,.rx-app.is-ggo .rx-brand .kbd{color:rgba(17,29,51,.72)}
+  .rx-app.is-ggo .rx-brand li b{color:rgba(17,29,51,.55)}
+}
+
+/* ---------- MOD SEÇİMİ + GERİ BAĞLANTISI ---------- */
+.rx-backlink{display:inline-block;margin-bottom:14px;background:none;border:none;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--t2);padding:4px 0;transition:color .15s}
+.rx-backlink:hover{color:var(--amber)}
+.rx-backlink:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.rx-modes{display:grid;gap:12px;margin-top:22px;text-align:left}
+.rx-modecard{display:block;width:100%;border:1.5px solid var(--line-1);background:var(--fill-1);border-radius:var(--r-md);padding:18px 20px;cursor:pointer;text-align:left;transition:border-color .15s,background-color .15s,transform .12s}
+.rx-modecard:hover{border-color:var(--amber);background:var(--fill-2)}
+.rx-modecard:active{transform:scale(.99)}
+.rx-modecard:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.rx-modecard-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--amber)}
+.rx-modecard-title{font-family:var(--disp);font-weight:900;font-size:24px;margin-top:6px;letter-spacing:-.01em}
+.rx-modecard-desc{margin-top:6px;font-size:14px;line-height:1.5;color:var(--t2)}
+.rx-modecard-best{margin-top:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--t3)}
+.rx-modecard.is-soon{cursor:default;opacity:.45}
+.rx-modecard.is-soon:hover{border-color:var(--line-1);background:var(--fill-1)}
+.rx-modecard.is-blue .rx-modecard-eyebrow{color:var(--blue)}
+.rx-modecard.is-blue:hover{border-color:var(--blue)}
+.rx-modecard.is-violet .rx-modecard-eyebrow{color:var(--violet)}
+.rx-modecard.is-violet:hover{border-color:var(--violet)}
+
+/* ---------- TEMPO: sabit ritim, nabız animasyonu ----------
+   REACTO/Dur-Git'in "sinyali bekle, sonra dokun" modelinden farklı: burada
+   vuruş kullanıcıyı beklemez, kendi saatinde ilerler. Nabız halkası bu
+   sürekliliği görsel olarak anlatır. */
+.rx-tempo-ring{display:flex;align-items:center;justify-content:center;margin:26px auto;width:150px;height:150px}
+.rx-tempo-dot{width:60px;height:60px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(143,168,232,.5)}
+.rx-tempo-dot.is-pulse{animation:rxTempoPulse .55s ease-out}
+.rx-tempo-dot.is-hit{background:var(--bone)}
+@keyframes rxTempoPulse{
+  0%{transform:scale(1);box-shadow:0 0 0 0 rgba(143,168,232,.55)}
+  55%{transform:scale(1.32);box-shadow:0 0 0 24px rgba(143,168,232,0)}
+  100%{transform:scale(1);box-shadow:0 0 0 0 rgba(143,168,232,0)}
+}
+.rx-key .c-blu{color:var(--blue);font-weight:500}
+
+/* ---------- RADAR: dönen ibre, hedef dilim ----------
+   Diğer üçü "sinyali bekle" ya da "sabit vuruşa uy" mantığıyla çalışır;
+   RADAR sürekli dönen bir ibre + her turda yeni bir açıda beliren hedef
+   dilimle "isabet zamanlaması"nı ölçer — hareket eden bir şeyin ne zaman
+   hedefe varacağını önceden kestirip ona göre davranma becerisi (spor
+   bilimindeki "coincidence-anticipation" kavramına yakın).
+   Bilinçli olarak sessiz kalır: turda önceden uyaran sesi YOK, yalnızca
+   dokunuşta geri bildirim var — aksi halde sesi dinleyip ekrana hiç
+   bakmadan "sayarak" oynamak mümkün olurdu, bu da görsel izlemeyi
+   ölçmeyi anlamsızlaştırırdı.
+   İbrenin açısı her rAF karesinde doğrudan SVG transform ATTRIBUTE'una
+   yazılır (CSS transition YOK) — gösterilen açı ile gerçek açı arasında
+   en ufak bir gecikme olursa dokunuş hassasiyeti testi dürüst olmaktan
+   çıkar. */
+.rx-radar-wrap{display:flex;align-items:center;justify-content:center;margin:22px auto}
+.rx-radar-dial{width:220px;height:220px}
+.rx-radar-track{fill:none;stroke:rgba(243,241,235,.16);stroke-width:2}
+.rx-radar-wedge{fill:var(--violet);fill-opacity:.55;stroke:var(--violet);stroke-width:1}
+.rx-radar-wedge.is-new{animation:rxRadarWedgeIn .25s ease-out}
+.rx-radar-wedge.is-hit{fill:var(--green);stroke:var(--green);fill-opacity:.6}
+.rx-radar-hub{fill:var(--bone)}
+.rx-radar-needle{stroke:var(--bone);stroke-width:4;stroke-linecap:round}
+.rx-radar-needle.is-hit{stroke:var(--green)}
+.rx-radar-needle.is-wild{stroke:var(--red)}
+@keyframes rxRadarWedgeIn{0%{opacity:.2}100%{opacity:1}}
+.rx-key .c-vio{color:var(--violet);font-weight:500}
+.rx-swatch.w-vio{background:var(--violet)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
@@ -343,7 +436,7 @@ body{
   </div>
 </noscript>
 
-<div class="rx-app" id="rxApp" role="main" aria-label="REACTO görsel reaksiyon testi">
+<div class="rx-app" id="rxApp" role="main" aria-label="REACTO reaksiyon ve kontrol testleri">
   <div class="rx-top">
     <div class="rx-title">REACTO ⚡</div>
     <button class="rx-mute" id="rxMute" type="button" aria-pressed="false" aria-label="Sesi ve titreşimi kapat"></button>
@@ -353,9 +446,9 @@ body{
     <div class="rx-wrap">
       <aside class="rx-brand" aria-hidden="true">
         <div class="mark">NE KADAR<br><em>HIZLISIN?</em></div>
-        <p class="tag">Görsel reaksiyon süreni ölç, arkadaşına meydan oku. Kurulum yok, tarayıcıda çalışır.</p>
+        <p class="tag">Reaksiyon hızını ve kontrolünü ölç, arkadaşına meydan oku. Kurulum yok, tarayıcıda çalışır.</p>
         <ul>
-          <li><b>01</b><span>2 deneme + 7 ölçüm turu, yaklaşık 40 saniye</span></li>
+          <li><b>01</b><span>Dört kısa test: REACTO (hız), Dur-Git (kontrol), Tempo (ritim), Radar (isabet) — her biri ~20–40 saniye</span></li>
           <li><b>02</b><span>Skor, uç turlar atılıp ortadaki turların ortalamasından hesaplanır</span></li>
           <li><b>03</b><span>Sonuç cihazında kalır; paylaşmaya sen karar verirsin</span></li>
         </ul>
@@ -363,7 +456,7 @@ body{
       </aside>
 
       <section class="rx-stage" id="rxStage" tabindex="0" role="button"
-               aria-label="Test alanı. Amber renge döndüğünde dokun veya boşluk tuşuna bas.">
+               aria-label="Test alanı. Ekrandaki talimatı izle; uygun anda dokun veya boşluk tuşuna bas.">
         <div id="rxContent"></div>
       </section>
     </div>
@@ -389,6 +482,17 @@ body{
 var CFG = {
   ROUNDS: 7,                 // ölçülen tur sayısı
   PRACTICE: 2,               // sayılmayan deneme turu
+  G_ROUNDS: 8,                // DUR-GİT: ölçülen tur sayısı
+  G_PRACTICE: 2,               // DUR-GİT: sayılmayan deneme turu
+  G_NOGO_COUNT: 3,             // DUR-GİT: gerçek turlardan kaçı "kırmızı/dokunma"
+  G_NOGO_WINDOW: 850,           // DUR-GİT: kırmızıda doğru durmak için tanınan süre (ms)
+  T_ROUNDS: 16,                 // TEMPO: puanlanan vuruş sayısı
+  T_PRACTICE: 4,                 // TEMPO: sayılmayan alışma vuruşu
+  T_INTERVAL: 800,                // TEMPO: vuruşlar arası süre (ms) — ~75 vuruş/dk
+  R_ROUNDS: 10,                  // RADAR: puanlanan tur (ibre turu) sayısı
+  R_PRACTICE: 3,                  // RADAR: sayılmayan alışma turu
+  R_LAP_MS: 2400,                  // RADAR: ibrenin bir tam turu ne kadar sürer (ms)
+  R_WEDGE_DEG: 45,                  // RADAR: hedef dilimin açısal genişliği (derece)
   SITE: 'locomotion.com.tr/reacto/',   // kartta yazılan kısa adres
   BRIDGE_URL: '/#prehab',    // "Prehab Index'i dene" hedefi
   KVKK_URL: 'https://locomotion.com.tr/kvkk',
@@ -477,6 +581,7 @@ function sendStats(payload){
 var LEGAL =
   '<p><b>KVKK Aydınlatma Metni — REACTO Reaksiyon Testi</b></p>'+
   '<p>Test sırasında ad, soyad, e-posta, telefon gibi kimlik veya iletişim bilgisi <b>toplanmaz</b>. Testi başlatabilmek için bu metni okuyup giriş ekranındaki kutuyu işaretlemeniz istenir; bu yalnızca metni okuyup testin tanı amaçlı olmadığını anladığınızı gösterir — kutuyu işaretlemek başlı başına kişisel veri vermeniz anlamına gelmez. Skorunuzu cihazınızda saklamak ve/veya anonim istatistiklere eklemek ise tamamen ayrı, isteğe bağlı onaylardır; aşağıda anlatılır.</p>'+
+  '<p><b>REACTO ailesindeki her test aynı ilkeyle çalışır.</b> Şu an REACTO (hız), Dur-Git (kontrol), Tempo (ritim) ve Radar (isabet zamanlaması) testleri yayında; dördü de hiçbir kişisel veri toplamadan, tamamen cihazınızda ölçülür. Dur-Git, Tempo ve Radar şu an için anonim istatistik gönderimi de içermez — sonuç yalnızca ekranınızda görünür.</p>'+
   '<p><b>Cihazınızda saklama (isteğe bağlı).</b> Yalnızca kutuyu işaretlerseniz en iyi REACTO skorunuz tarayıcınızın yerel depolama alanında, kendi cihazınızda saklanır. Bu veri bize iletilmez. Onayı istediğiniz an bu ekrandaki bağlantıyla geri çekebilirsiniz; geri çektiğinizde saklanan skor da silinir.</p>'+
   '<p><b>Yazı tipleri / yurt dışı aktarım.</b> Bu sayfa görsel kimliği için Google’ın sunucularından (fonts.googleapis.com, fonts.gstatic.com) yazı tipi indirir. Bu bağlantı sayfa açıldığı anda, onayınızdan bağımsız olarak gerçekleşir ve tarayıcınızın IP adresini Google’a iletir. Amaç veri toplamak değil, yazı tipi dosyasını indirmektir; ancak teknik olarak bir yurt dışı aktarımıdır ve bu nedenle burada açıkça belirtilir.</p>'+
   '<p><b>Meydan okuma bağlantısı.</b> Oluşturduğunuz bağlantıda yalnızca yazdığınız takma ad ve skorunuz taşınır. Bu bilgiler Locomotion’a iletilmez ve saklanmaz; bağlantı sizin cihazınızda üretilir, kiminle paylaşacağınıza siz karar verirsiniz. Takma ad zorunlu değildir ve gerçek adınız olmak zorunda değildir.</p>'+
@@ -646,13 +751,19 @@ function shortUrl(myScore,name){
    9. OYUN DURUMU
    ------------------------------------------------------------------ */
 var TOTAL=CFG.ROUNDS, PRACT=CFG.PRACTICE;
+var activeMode=null;     /* null | 'reacto' | 'gng' — hangi test aktif */
 var state='idle', times=[], earlyFlags=[], earlyCount=0, roundsDone=0;
 var goAt=0, timerId=null, cdId=null, rafId=null, liveEl=null, practiceMode=false, practiceIndex=0;
 /* Sıcak koltuk düellosu: aynı telefonda sırayla. Cihaz gecikmesi ikisi için
    de aynı olduğundan tek adil karşılaştırma budur. */
 var hotseat=null;   /* {p1:{name,score}, turn:2} */
 
-function clearAll(){ clearTimeout(timerId); clearTimeout(cdId); cancelAnimationFrame(rafId); }
+function clearAll(){
+  clearTimeout(timerId); clearTimeout(cdId); cancelAnimationFrame(rafId);
+  clearTimeout(gTimerId); clearTimeout(gCdId); cancelAnimationFrame(gRafId); clearTimeout(gNogoTimerId);
+  cancelAnimationFrame(tRafId);
+  cancelAnimationFrame(rRafId);
+}
 function setPhase(cls){
   app.classList.remove('is-wait','is-go');
   stage.classList.remove('is-wait','is-go','is-early','is-static');
@@ -690,12 +801,115 @@ function duelBanner(){
   '</div>';
 }
 
+/* ---------------------------------------------------------------------
+   10a. GİRİŞ KAPISI + MOD SEÇİMİ
+   KVKK onay kutusu artık uygulama seviyesinde, TEK yerde soruluyor: hangi
+   testi seçerse seçsin, hiçbir test bu kapıdan geçmeden başlamaz. Kutu her
+   sayfa yüklemesinde BOŞ gelir (önceki oturumda onay verilmiş olsa bile).
+   ------------------------------------------------------------------ */
+function showEntry(){
+  activeMode=null;
+  state='entry'; setPhase(null); setGPhase(null); stage.classList.add('is-static'); clearAll();
+  content.innerHTML=
+    '<div class="rx-intro">'+
+      duelBanner()+
+      '<div class="rx-eyebrow">REACTO AİLESİ</div>'+
+      '<h2>Başlamadan önce</h2>'+
+      '<p class="rx-lede">REACTO; kısa, tarayıcı tabanlı reaksiyon ve kontrol testlerinden oluşur. Kurulum yok, hesap yok.</p>'+
+      '<div class="rx-keep" id="rxGate">'+
+        '<label><input type="checkbox" id="rxGateCk"><span>Aydınlatma metnini okudum ve anladım; buradaki testlerin tanı amaçlı olmadığını biliyorum.'+
+          '<small>Kutuyu işaretlemek kişisel bilgi vermen anlamına gelmez — testler; ad, iletişim gibi hiçbir bilgi toplamaz. <a href="#" id="rxLegalLink">Aydınlatma metnini aç</a></small></span></label>'+
+      '</div>'+
+      '<p class="rx-cta-hint" id="rxGateHint">↑ Devam etmek için yukarıdaki kutuyu işaretle.</p>'+
+      '<button class="rx-cta" id="rxContinue" disabled>Devam Et →</button>'+
+      '<div class="rx-legal" id="rxLegalBox" style="display:none">'+LEGAL+'</div>'+
+    '</div>';
+
+  var goBtn=document.getElementById('rxContinue');
+  var gateCk=document.getElementById('rxGateCk'), gateHint=document.getElementById('rxGateHint');
+  function syncGate(){
+    goBtn.disabled=!gateCk.checked;
+    gateHint.style.display=gateCk.checked?'none':'block';
+  }
+  syncGate();
+  gateCk.addEventListener('change',syncGate);
+  content.querySelector('.rx-intro').addEventListener('pointerdown',function(e){ e.stopPropagation(); });
+
+  goBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(!gateCk.checked) return;                /* düğme zaten disabled, bu yalnız ek güvence */
+    beep(1,0.01,0.001);
+    if(challengeTarget||hotseat) showIntro(); else showModeSelect();
+  });
+  document.getElementById('rxLegalLink').addEventListener('click',function(e){
+    e.preventDefault(); e.stopPropagation();
+    var b=document.getElementById('rxLegalBox');
+    var show=b.style.display==='none';
+    b.style.display=show?'block':'none';
+    if(show) b.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  main.scrollTop=0;
+  announce('REACTO ailesine hoş geldin. Devam etmek için önce aydınlatma metni kutusunu işaretle, sonra Devam Et düğmesine bas.');
+}
+
+function showModeSelect(){
+  activeMode=null;
+  state='modeSelect'; setPhase(null); setGPhase(null); stage.classList.add('is-static'); clearAll();
+  var rBest=bestStored(), gBest=gBestStored(), tBest=tBestStored(), radBest=rBestStored();
+  content.innerHTML=
+    '<div class="rx-intro">'+
+      '<div class="rx-eyebrow">REACTO AİLESİ</div>'+
+      '<h2>Hangi testi denemek istersin?</h2>'+
+      '<p class="rx-lede">Dördü de tarayıcıda, kısa sürede biter. Sonuç yalnızca senin ekranında kalır.</p>'+
+      '<div class="rx-modes">'+
+        '<button class="rx-modecard" id="rxPickReacto">'+
+          '<div class="rx-modecard-eyebrow">KLASİK · ~40 SN</div>'+
+          '<div class="rx-modecard-title">REACTO</div>'+
+          '<div class="rx-modecard-desc">Amber renk görününce dokun. Ne kadar hızlısın?</div>'+
+          (rBest?('<div class="rx-modecard-best">EN İYİ: '+rBest+'</div>'):'')+
+        '</button>'+
+        '<button class="rx-modecard" id="rxPickGng">'+
+          '<div class="rx-modecard-eyebrow">~35 SN</div>'+
+          '<div class="rx-modecard-title">DUR-GİT</div>'+
+          '<div class="rx-modecard-desc">Yeşilde dokun, kırmızıda durabiliyor musun?</div>'+
+          (gBest?('<div class="rx-modecard-best">EN İYİ: '+gBest+'</div>'):'')+
+        '</button>'+
+        '<button class="rx-modecard is-blue" id="rxPickTempo">'+
+          '<div class="rx-modecard-eyebrow">~20 SN</div>'+
+          '<div class="rx-modecard-title">TEMPO</div>'+
+          '<div class="rx-modecard-desc">Sabit ritimde dokun. Ne kadar tutarlısın?</div>'+
+          (tBest?('<div class="rx-modecard-best">EN İYİ: ±'+tBest+' MS</div>'):'')+
+        '</button>'+
+        '<button class="rx-modecard is-violet" id="rxPickRadar">'+
+          '<div class="rx-modecard-eyebrow">YENİ · ~35 SN</div>'+
+          '<div class="rx-modecard-title">RADAR</div>'+
+          '<div class="rx-modecard-desc">İbre hedefe girince dokun. Ne kadar isabetlisin?</div>'+
+          (radBest?('<div class="rx-modecard-best">EN İYİ: ±'+radBest+' MS</div>'):'')+
+        '</button>'+
+        '<div class="rx-modecard is-soon" aria-hidden="true">'+
+          '<div class="rx-modecard-eyebrow">YAKINDA</div>'+
+          '<div class="rx-modecard-title">?</div>'+
+          '<div class="rx-modecard-desc">REACTO ailesine yeni testler ekleniyor.</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  document.getElementById('rxPickReacto').addEventListener('click',function(e){ e.stopPropagation(); showIntro(); });
+  document.getElementById('rxPickGng').addEventListener('click',function(e){ e.stopPropagation(); showGngIntro(); });
+  document.getElementById('rxPickTempo').addEventListener('click',function(e){ e.stopPropagation(); showTempoIntro(); });
+  document.getElementById('rxPickRadar').addEventListener('click',function(e){ e.stopPropagation(); showRadarIntro(); });
+  content.querySelector('.rx-intro').addEventListener('pointerdown',function(e){ e.stopPropagation(); });
+  main.scrollTop=0;
+  announce('Hangi testi denemek istersin? REACTO, Dur-Git, Tempo veya Radar seçebilirsin.');
+}
+
 function showIntro(){
-  state='intro'; setPhase(null); stage.classList.add('is-static'); clearAll();
+  activeMode='reacto';
+  state='intro'; setPhase(null); setGPhase(null); stage.classList.add('is-static'); clearAll();
   var best=bestStored();
   var who = hotseat ? ('<div class="rx-eyebrow">2. OYUNCU · SIRA SENDE</div>') : '';
   content.innerHTML=
     '<div class="rx-intro">'+
+      (hotseat||challengeTarget?'':'<button class="rx-backlink" id="rxBack">← Testler</button>')+
       duelBanner()+ who +
       (hotseat||challengeTarget?'':'<div class="rx-eyebrow">REACTO · GÖRSEL REAKSİYON TESTİ</div>')+
       '<h2>'+(hotseat?'Telefon sende.':'Ne kadar hızlısın?')+'</h2>'+
@@ -704,12 +918,7 @@ function showIntro(){
         : '2 deneme, sonra 7 ölçüm turu. Yaklaşık 40 saniye.')+'</p>'+
       '<p class="rx-key"><span class="rx-swatch w-red"></span>Ekran <b class="c-red">kırmızıyken</b> bekle;<br>'+
         '<span class="rx-swatch w-amb"></span><b class="c-amb">amber</b> renge döndüğü an dokun.</p>'+
-      '<div class="rx-keep" id="rxGate">'+
-        '<label><input type="checkbox" id="rxGateCk"><span>Aydınlatma metnini okudum ve anladım; testin tanı amaçlı olmadığını biliyorum.'+
-          '<small>Kutuyu işaretlemek kişisel bilgi vermen anlamına gelmez — test; ad, iletişim gibi hiçbir bilgi toplamaz. <a href="#" id="rxLegalLink">Aydınlatma metnini aç</a></small></span></label>'+
-      '</div>'+
-      '<p class="rx-cta-hint" id="rxGateHint">↑ Devam etmek için yukarıdaki kutuyu işaretle.</p>'+
-      '<button class="rx-cta" id="rxStart" disabled>Başla →<small>'+PRACT+' DENEME + '+TOTAL+' TUR · ~40 SANİYE</small></button>'+
+      '<button class="rx-cta" id="rxStart">Başla →<small>'+PRACT+' DENEME + '+TOTAL+' TUR · ~40 SANİYE</small></button>'+
       '<p class="rx-disclaim">Eğlence ve merak amaçlıdır; tanı koymaz.'+
         (best?' En iyi skorun: <b>'+best+'</b>':'')+'</p>'+
       '<details class="rx-fold" id="rxRules">'+
@@ -731,46 +940,36 @@ function showIntro(){
           '<p>Telefonda ölçülen süre bundan yüksektir: ekranın tazeleme hızı, dokunmatik örnekleme ve tarayıcı gecikmesi toplamda 30–100 ms ekler. REACTO skoru bu gecikmeyi düşmeye çalışır ama cihazdan cihaza farkı tamamen ortadan kaldıramaz. <b>Bu yüzden en anlamlı karşılaştırma, aynı telefonda kendi önceki skorunla ya da yanındaki kişiyle yaptığın karşılaştırmadır.</b></p>'+
         '</div>'+
       '</details>'+
-      '<div class="rx-legal" id="rxLegalBox" style="display:none">'+LEGAL+'</div>'+
     '</div>';
 
-  /* Onay kapısı: kutu her seferinde BOŞ gelir (önceki oturumda onay verilmiş
-     olsa bile otomatik işaretlenmez) ve işaretlenmeden "Başla" tıklanamaz. */
+  /* Aydınlatma metni onayı artık giriş ekranında (showEntry) tek seferde
+     alınıyor; burada tekrar sorulmuyor. */
   var startBtn=document.getElementById('rxStart');
-  var gateCk=document.getElementById('rxGateCk'), gateHint=document.getElementById('rxGateHint');
-  function syncGate(){
-    startBtn.disabled=!gateCk.checked;
-    gateHint.style.display=gateCk.checked?'none':'block';
-  }
-  syncGate();
-  gateCk.addEventListener('change',syncGate);
   content.querySelector('.rx-intro').addEventListener('pointerdown',function(e){ e.stopPropagation(); });
 
   startBtn.addEventListener('click',function(e){
     e.stopPropagation();
-    if(!gateCk.checked) return;               /* düğme zaten disabled, bu yalnız ek güvence */
     beep(1,0.01,0.001);                       /* ses bağlamını kullanıcı hareketiyle aç */
     times=[]; earlyFlags=[]; earlyCount=0; roundsDone=0;
     practiceMode=PRACT>0; practiceIndex=0;
     stage.focus({preventScroll:true});
     countdown(3,'Deneme başlıyor');
   });
-  document.getElementById('rxLegalLink').addEventListener('click',function(e){
-    e.preventDefault(); e.stopPropagation();
-    var b=document.getElementById('rxLegalBox');
-    var show=b.style.display==='none';
-    b.style.display=show?'block':'none';
-    if(show) b.scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
+  var backBtn=document.getElementById('rxBack');
+  if(backBtn) backBtn.addEventListener('click',function(e){ e.stopPropagation(); showModeSelect(); });
   main.scrollTop=0;
-  announce((hotseat?'Sıra ikinci oyuncuda. ':'REACTO reaksiyon testi. ')+'Başlamak için önce aydınlatma metni kutusunu işaretle, sonra Başla düğmesine bas.');
+  announce((hotseat?'Sıra ikinci oyuncuda. ':'REACTO reaksiyon testi. ')+'Başlamak için Başla düğmesine bas.');
 }
 
-function countdown(from,label){
-  state='countdown'; setPhase(null); clearAll();
+function countdown(from,label,onDone){
+  if(activeMode==='gng') gState='gcountdown';
+  else if(activeMode==='tempo') tState='countdown';
+  else if(activeMode==='radar') rState='countdown';
+  else state='countdown';
+  setPhase(null); setGPhase(null); clearAll();
   var n=from;
   (function step(){
-    if(n===0){ startRound(); return; }
+    if(n===0){ (onDone||startRound)(); return; }
     content.innerHTML='<div class="rx-eyebrow">'+esc(label)+'</div><div class="rx-count" aria-hidden="true">'+n+'</div>';
     announce(String(n));
     n--; cdId=setTimeout(step,900);
@@ -971,7 +1170,7 @@ function showFinal(){
     '<div class="rx-btnrow">'+
       '<button class="rx-btn" id="rxHotseat">Telefonu arkadaşına ver</button>'+
       '<button class="rx-btn" id="rxAgain">Tekrar at</button>'+
-      (hotseat?'<button class="rx-btn" id="rxReset">Yeni düello</button>':'')+
+      (hotseat?'<button class="rx-btn" id="rxReset">Yeni düello</button>':'<button class="rx-btn" id="rxOther">Diğer testi dene</button>')+
     '</div>'+
     '<button class="rx-cta" id="rxBridge" style="max-width:360px">Prehab Index’i dene →<small>VÜCUDUN NE KADAR HAZIR?</small></button>'+
 
@@ -1009,6 +1208,914 @@ function restart(){
   practiceMode=false; practiceIndex=0;
   stage.focus({preventScroll:true});
   countdown(3,'HAZIR OL');
+}
+
+/* ---------------------------------------------------------------------
+   11b. DUR-GİT — dürtü kontrolü testi (REACTO ailesinin 2. testi)
+   Aynı zamanlama/ölçüm altyapısını (rAF çift damgalama, deviceLag, guardMs,
+   trimmedMean, reacto() skor formülü) paylaşır; kendi durum makinesi ve
+   ekranları vardır. Veri hiçbir yere gönderilmez (sendStats'a hiç girmez) —
+   şu an için en düşük riskli tasarım: her şey yalnızca cihazda hesaplanır.
+   ------------------------------------------------------------------ */
+var gState='idle', gTimes=[], gFlags=[], gEarlyCount=0, gErrors=0, gNoGoCorrect=0, gNoGoTotal=0, gRoundsDone=0;
+var gGoAt=0, gTimerId=null, gCdId=null, gRafId=null, gNogoTimerId=null, gLiveEl=null;
+var gPracticeMode=false, gPracticeIndex=0, gPracticePlan=[], gTrialPlan=[], gResumePending=false;
+
+var K_CONSENT_G='reacto_gng_consent_v1', K_BEST_G='reacto_gng_best_v1';
+var gAllowStore = rawStore.get(K_CONSENT_G)==='1';
+function gBestStored(){ if(!gAllowStore) return 0; return parseInt(rawStore.get(K_BEST_G)||'0',10)||0; }
+function gSaveBest(v){ if(gAllowStore) rawStore.set(K_BEST_G,String(v)); }
+function gRevokeConsent(){ gAllowStore=false; rawStore.del(K_CONSENT_G); rawStore.del(K_BEST_G); }
+function gGrantConsent(){ gAllowStore=true; rawStore.set(K_CONSENT_G,'1'); }
+
+/* Kontrol (dürtü kontrolü) rozetleri — hız rozetlerinden (BANDS) ayrı ve
+   bilerek "kişiyi" değil "turu" niteleyen, sportif bir dil kullanır. */
+var CTRL_BANDS=[[100,'TAM KONTROL'],[75,'SIKI KONTROL'],[50,'DENGELİ'],[25,'GEVŞEK KONTROL']];
+function ctrlRating(pct){
+  for(var i=0;i<CTRL_BANDS.length;i++){ if(pct>=CTRL_BANDS[i][0]) return CTRL_BANDS[i][1]; }
+  return 'ISINMA TURU';
+}
+
+/* Tur planı: sabit sayıda "kırmızı" turu rastgele sırayla karıştırıp
+   yerleştirir. Turdan tura bağımsız yazı-tura yerine sabit sayı kullanmak,
+   kısa bir oyunda "0 kırmızı tur geldi" gibi şansa bağlı senaryoları önler. */
+function buildTrialPlan(n,noGo){
+  var arr=[],i;
+  noGo=Math.max(0,Math.min(n,noGo));
+  for(i=0;i<n-noGo;i++) arr.push('go');
+  for(i=0;i<noGo;i++) arr.push('nogo');
+  for(i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
+  return arr;
+}
+
+/* REACTO'nun setPhase()'i amber/kırmızı temasına bağlı; burada aynı deseni
+   yeşil/kırmızı için ayrı tutuyoruz ki iki modun görsel mantığı birbirine
+   karışmasın. clearAll() her iki modun zamanlayıcılarını da temizlediği
+   için hangi mod aktifse yalnız o ekrana etki eder. */
+function setGPhase(cls){
+  app.classList.remove('is-ggo','is-gno');
+  stage.classList.remove('is-ggo','is-gno','is-gearly');
+  if(cls==='is-ggo'){ app.classList.add('is-ggo'); stage.classList.add('is-ggo'); }
+  else if(cls==='is-gno'){ app.classList.add('is-gno'); stage.classList.add('is-gno'); }
+  else if(cls==='is-gearly'){ app.classList.add('is-gno'); stage.classList.add('is-gearly'); }
+  /* 'is-gwait' ve null: özel görsel yok — hangi rengin geleceğini ele vermeyen nötr bekleme. */
+}
+function gDotsHTML(){
+  if(gPracticeMode) return '';
+  var h='<div class="rx-rounds" aria-hidden="true">',i;
+  for(i=0;i<CFG.G_ROUNDS;i++){
+    var cls='rx-dot';
+    if(i<gRoundsDone) cls+= gFlags[i] ? ' is-early' : ' is-done';
+    h+='<span class="'+cls+'"></span>';
+  }
+  return h+'</div>';
+}
+function gTick(){
+  if(gLiveEl) gLiveEl.firstChild.nodeValue=fmt(performance.now()-gGoAt);
+  gRafId=requestAnimationFrame(gTick);
+}
+
+function showGngIntro(){
+  activeMode='gng';
+  gState='intro'; setPhase(null); setGPhase(null); stage.classList.add('is-static'); clearAll();
+  var best=gBestStored();
+  content.innerHTML=
+    '<div class="rx-intro">'+
+      '<button class="rx-backlink" id="rxBack2">← Testler</button>'+
+      '<div class="rx-eyebrow">REACTO · DUR-GİT</div>'+
+      '<h2>Dur-Git: kontrol testi</h2>'+
+      '<p class="rx-lede">'+CFG.G_PRACTICE+' deneme, sonra '+CFG.G_ROUNDS+' ölçüm turu. Yaklaşık 35 saniye.</p>'+
+      '<p class="rx-key"><span class="rx-swatch w-grn"></span><b class="c-grn">✓ Yeşil</b> görünce dokun;<br>'+
+        '<span class="rx-swatch w-red"></span><b class="c-red">✕ Kırmızı</b> görünce <b>dokunma</b>, kendiliğinden geçsin.</p>'+
+      '<button class="rx-cta" id="rxGngStart">Başla →<small>'+CFG.G_PRACTICE+' DENEME + '+CFG.G_ROUNDS+' TUR · ~35 SANİYE</small></button>'+
+      '<p class="rx-disclaim">Eğlence ve merak amaçlıdır; tanı koymaz.'+(best?' En iyi kontrol skorun: <b>'+best+'</b>':'')+'</p>'+
+      '<details class="rx-fold" id="rxGngRules">'+
+        '<summary>NASIL OYNANIR ↓</summary>'+
+        '<ul class="rx-steps">'+
+          '<li><b>01</b><span>Önce '+CFG.G_PRACTICE+' deneme turu; ölçülmez, alışman içindir.</span></li>'+
+          '<li><b>02</b><span>Bekleme ekranında dur. Ne zaman, hangi rengin geleceği rastgeledir.</span></li>'+
+          '<li><b>03</b><span>Yeşil gelirse hemen dokun (masaüstünde Boşluk). Kırmızı gelirse dokunma; kendiliğinden geçer.</span></li>'+
+          '<li><b>04</b><span>Kırmızıda dokunursan o tur hata sayılır — bu, sahada yanlış harekete kapılmamakla aynı beceridir.</span></li>'+
+          '<li><b>05</b><span>Sonunda hem hızını (yeşile tepki) hem kontrolünü (kırmızıda durabilme) ayrı ayrı görürsün.</span></li>'+
+        '</ul>'+
+      '</details>'+
+      '<details class="rx-fold">'+
+        '<summary>NEDEN ÖLÇÜYORUZ ↓</summary>'+
+        '<div class="rx-prose">'+
+          '<p>Hızlı tepki vermek işin yarısı; doğru anda <b>durabilmek</b> diğer yarısı. Sporda çoğu hata, yanlış ana kapılıp erken harekete geçmekten doğar.</p>'+
+          '<p>Bu test iki şeyi ayrı ayrı gösterir: yeşile ne kadar hızlı tepki verdiğin, ve kırmızıda kendini ne kadar iyi durdurabildiğin. İkisi farklı beceriler.</p>'+
+          '<p><b>Bu da REACTO gibi eğlence ve merak amaçlıdır; tanı koymaz, klinik bir değerlendirmenin yerini tutmaz.</b></p>'+
+        '</div>'+
+      '</details>'+
+    '</div>';
+
+  var startBtn=document.getElementById('rxGngStart');
+  content.querySelector('.rx-intro').addEventListener('pointerdown',function(e){ e.stopPropagation(); });
+  startBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    beep(1,0.01,0.001);
+    gTimes=[]; gFlags=[]; gEarlyCount=0; gErrors=0; gNoGoCorrect=0; gNoGoTotal=0; gRoundsDone=0;
+    gPracticeMode=CFG.G_PRACTICE>0; gPracticeIndex=0;
+    gPracticePlan=buildTrialPlan(CFG.G_PRACTICE, Math.min(1,CFG.G_PRACTICE));
+    gTrialPlan=buildTrialPlan(CFG.G_ROUNDS, CFG.G_NOGO_COUNT);
+    stage.focus({preventScroll:true});
+    countdown(3,'Deneme başlıyor',startGngRound);
+  });
+  document.getElementById('rxBack2').addEventListener('click',function(e){ e.stopPropagation(); showModeSelect(); });
+  main.scrollTop=0;
+  announce('Dur-Git kontrol testi. Yeşil görünce dokun, kırmızıda dokunma. Başlamak için Başla düğmesine bas.');
+}
+
+function startGngRound(){
+  gState='gwait'; setGPhase(null); gGoAt=0; clearAll();
+  var trialType = gPracticeMode ? gPracticePlan[gPracticeIndex] : gTrialPlan[gRoundsDone];
+  content.innerHTML=
+    '<div class="rx-eyebrow">'+(gPracticeMode
+        ? ('DENEME '+(gPracticeIndex+1)+' / '+CFG.G_PRACTICE+' · SAYILMAZ')
+        : ('TUR '+(gRoundsDone+1)+' / '+CFG.G_ROUNDS))+'</div>'+
+    counterHTML(0)+
+    '<div class="rx-word wait">BEKLE<span class="rx-pulse" aria-hidden="true"></span></div>'+gDotsHTML();
+  announce(gPracticeMode?'Deneme turu, bekle.':'Tur '+(gRoundsDone+1)+', bekle.');
+
+  var stimBox=document.createElement('div');
+  stimBox.style.display='none';
+  if(trialType==='go'){
+    stimBox.innerHTML='<div class="rx-eyebrow">DOKUN</div>'+counterHTML(0)+'<div class="rx-word now">✓ YEŞİL</div>'+gDotsHTML();
+  } else {
+    stimBox.innerHTML='<div class="rx-eyebrow">DOKUNMA</div><div class="rx-word now">✕ KIRMIZI</div>'+gDotsHTML();
+  }
+  content.appendChild(stimBox);
+  gLiveEl = trialType==='go' ? stimBox.querySelector('.is-live') : null;
+
+  var wait = Math.random()<0.15 ? 3800+Math.random()*1400 : 1000+Math.random()*2600;
+  gTimerId=setTimeout(function(){
+    gState = trialType==='go' ? 'ggo' : 'gno';
+    if(!gPracticeMode && trialType==='nogo') gNoGoTotal++;
+    setGPhase(trialType==='go'?'is-ggo':'is-gno');
+    Array.prototype.forEach.call(content.children,function(el){ el.style.display=(el===stimBox)?'':'none'; });
+    stimBox.style.display='';
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(ts){
+        gGoAt = (typeof ts==='number' && ts>0) ? ts : performance.now();
+        if(trialType==='go'){
+          beep(1040,0.18,0.18); buzz(120);
+          announce('Şimdi, dokun!');
+          gRafId=requestAnimationFrame(gTick);
+        } else {
+          beep(300,0.22,0.15); buzz([50,40,50]);   /* farklı ton: kulaktan da ayırt edilsin */
+          announce('Kırmızı. Dokunma.');
+          gNogoTimerId=setTimeout(gCorrectWithhold, CFG.G_NOGO_WINDOW);
+        }
+      });
+    });
+  }, wait);
+}
+
+function gNextAfterRound(delay){
+  var last = gRoundsDone>=CFG.G_ROUNDS;
+  gCdId=setTimeout(last?showGngFinal:startGngRound, delay);
+}
+
+function gEarlyTap(){
+  clearAll(); beep(220,0.25,0.15); buzz([80,60,80]);
+  gState='gearly'; setGPhase('is-gearly');
+  if(gPracticeMode){
+    content.innerHTML=
+      '<div class="rx-eyebrow">ERKEN!</div><h2>Renk gelmeden dokundun.</h2>'+
+      '<p>Bekle; renk görünmeden dokunma.</p>'+
+      '<p>Bu bir deneme turu — aynı deneme yeniden başlıyor.</p>';
+    announce('Erken dokundun. Deneme yeniden başlıyor.');
+    gCdId=setTimeout(startGngRound,1800);
+    return;
+  }
+  gFlags[gRoundsDone]=true; gEarlyCount++; gRoundsDone++;
+  content.innerHTML=
+    '<div class="rx-eyebrow">ERKEN!</div><h2>Renk gelmeden dokundun.</h2>'+
+    '<p>Bu tur erken sayıldı; ortalamaya girmez.</p>'+gDotsHTML();
+  announce('Erken. Bu tur sayılmadı.');
+  gNextAfterRound(1800);
+}
+
+function gRecordGo(){
+  if(!gGoAt) return;
+  var ms=performance.now()-gGoAt;
+  if(ms<guardMs()){ gEarlyTap(); return; }
+  cancelAnimationFrame(gRafId);
+  ms=Math.round(ms);
+  if(gLiveEl) gLiveEl.firstChild.nodeValue=fmt(ms);
+  gState='gRoundResult'; setGPhase(null);
+
+  if(gPracticeMode){
+    gPracticeIndex++;
+    var done=gPracticeIndex>=CFG.G_PRACTICE;
+    content.innerHTML=
+      '<div class="rx-eyebrow">DENEME '+gPracticeIndex+' / '+CFG.G_PRACTICE+' · SAYILMAZ</div>'+
+      '<div class="rx-ms">'+fmt(ms)+'<i> ms</i></div>'+
+      '<p>Doğru — yeşilde dokundun.'+(done?' Denemeler bitti. Gerçek ölçüm başlıyor.':' Sıradaki deneme birazdan.')+'</p>';
+    announce(fmt(ms)+' milisaniye. Doğru. Deneme turu.');
+    beep(880,0.08,0.1); buzz(40);
+    if(done) gCdId=setTimeout(function(){ gPracticeMode=false; countdown(2,'GERÇEK ÖLÇÜM',startGngRound); },1100);
+    else gCdId=setTimeout(startGngRound,1000);
+    return;
+  }
+  gTimes.push(ms); gFlags[gRoundsDone]=false; gRoundsDone++;
+  content.innerHTML=
+    '<div class="rx-eyebrow">TUR '+gRoundsDone+' / '+CFG.G_ROUNDS+'</div>'+
+    '<div class="rx-ms">'+fmt(ms)+'<i> ms</i></div>'+gDotsHTML()+
+    (gRoundsDone>=CFG.G_ROUNDS?'':'<p>Sonraki tur birazdan.</p>');
+  announce(fmt(ms)+' milisaniye. Doğru. Tur '+gRoundsDone+' bitti.');
+  beep(880,0.08,0.1); buzz(40);
+  gNextAfterRound(gRoundsDone>=CFG.G_ROUNDS?800:900);
+}
+
+function gCommissionTap(){
+  clearTimeout(gNogoTimerId); cancelAnimationFrame(gRafId);
+  beep(220,0.25,0.15); buzz([80,60,80]);
+  gState='gRoundResult'; setGPhase('is-gearly');
+  if(gPracticeMode){
+    gPracticeIndex++;
+    var done=gPracticeIndex>=CFG.G_PRACTICE;
+    content.innerHTML=
+      '<div class="rx-eyebrow">DOKUNMAMALIYDIN</div><h2>Kırmızıda dokundun.</h2>'+
+      '<p>Kırmızıyken bekle; yeşil olunca dokun.'+(done?' Denemeler bitti. Gerçek ölçüm başlıyor.':' Sıradaki deneme birazdan.')+'</p>';
+    announce('Kırmızıda dokundun. Deneme turu.');
+    if(done) gCdId=setTimeout(function(){ gPracticeMode=false; countdown(2,'GERÇEK ÖLÇÜM',startGngRound); },1400);
+    else gCdId=setTimeout(startGngRound,1400);
+    return;
+  }
+  gErrors++; gFlags[gRoundsDone]=true; gRoundsDone++;
+  content.innerHTML=
+    '<div class="rx-eyebrow">DOKUNMAMALIYDIN</div><h2>Kırmızıda dokundun.</h2>'+
+    '<p>Bu tur hata sayıldı.</p>'+gDotsHTML();
+  announce('Kırmızıda dokundun. Hata sayıldı.');
+  gNextAfterRound(1800);
+}
+
+function gCorrectWithhold(){
+  gState='gRoundResult'; setGPhase(null);
+  beep(660,0.07,0.09);
+  if(gPracticeMode){
+    gPracticeIndex++;
+    var done=gPracticeIndex>=CFG.G_PRACTICE;
+    content.innerHTML=
+      '<div class="rx-eyebrow">DENEME '+gPracticeIndex+' / '+CFG.G_PRACTICE+' · SAYILMAZ</div>'+
+      '<h2>Doğru — dokunmadın.</h2>'+
+      '<p>'+(done?'Denemeler bitti. Gerçek ölçüm başlıyor.':'Sıradaki deneme birazdan.')+'</p>';
+    announce('Doğru, dokunmadın. Deneme turu.');
+    if(done) gCdId=setTimeout(function(){ gPracticeMode=false; countdown(2,'GERÇEK ÖLÇÜM',startGngRound); },1100);
+    else gCdId=setTimeout(startGngRound,1000);
+    return;
+  }
+  gNoGoCorrect++; gFlags[gRoundsDone]=false; gRoundsDone++;
+  content.innerHTML=
+    '<div class="rx-eyebrow">TUR '+gRoundsDone+' / '+CFG.G_ROUNDS+'</div>'+
+    '<h2>Doğru — dokunmadın.</h2>'+gDotsHTML()+
+    (gRoundsDone>=CFG.G_ROUNDS?'':'<p>Sonraki tur birazdan.</p>');
+  announce('Doğru, dokunmadın. Tur '+gRoundsDone+' bitti.');
+  gNextAfterRound(gRoundsDone>=CFG.G_ROUNDS?800:900);
+}
+
+function gRestart(){
+  gTimes=[]; gFlags=[]; gEarlyCount=0; gErrors=0; gNoGoCorrect=0; gNoGoTotal=0; gRoundsDone=0;
+  gPracticeMode=CFG.G_PRACTICE>0; gPracticeIndex=0;
+  gPracticePlan=buildTrialPlan(CFG.G_PRACTICE, Math.min(1,CFG.G_PRACTICE));
+  gTrialPlan=buildTrialPlan(CFG.G_ROUNDS, CFG.G_NOGO_COUNT);
+  stage.focus({preventScroll:true});
+  countdown(3,'HAZIR OL',startGngRound);
+}
+
+function showGngFinal(){
+  gState='gfinished'; setGPhase(null); stage.classList.add('is-static'); clearAll();
+
+  if(!gTimes.length){
+    content.innerHTML=
+      '<div class="rx-eyebrow">SONUÇ</div><h2>Yeşil turların hepsi hatalı geçti.</h2>'+
+      '<p>Yeşil gelene kadar bekle, geldiği an dokun; kırmızıda dokunma.</p>'+
+      '<button class="rx-cta" id="rxGngAgain">Tekrar dene →</button>';
+    document.getElementById('rxGngAgain').addEventListener('click',function(e){ e.stopPropagation(); gRestart(); });
+    announce('Sonuç alınamadı, bütün yeşil turlar hatalıydı.');
+    return;
+  }
+
+  var mean=trimmedMean(gTimes);
+  var fastest=Math.min.apply(null,gTimes);
+  var score=reacto(mean), band=rating(score), fastScore=reacto(fastest);
+  var ctrlTotal=gNoGoTotal, ctrlOk=gNoGoCorrect;
+  var ctrlPct = ctrlTotal? Math.round(ctrlOk/ctrlTotal*100) : 100;
+  var ctrlBand = ctrlRating(ctrlPct);
+  var prev=gBestStored();
+  var newBest = score>prev && prev>0;
+  if(score>prev) gSaveBest(score);
+
+  content.innerHTML=
+    '<div class="rx-eyebrow">DUR-GİT SONUCUN</div>'+
+    '<div class="rx-ms">'+score+'</div>'+
+    '<div class="rx-badge">'+band+'</div>'+
+    '<div class="rx-scale" aria-hidden="true">'+
+      '<div class="rx-scale-bar"><span class="rx-scale-pin" style="left:'+scalePct(score).toFixed(1)+'%"></span></div>'+
+      '<div class="rx-scale-lbl"><span>YAVAŞ</span><span>YILDIRIM</span></div>'+
+    '</div>'+
+    '<div class="rx-resgrid">'+
+      '<div class="rx-rescell"><div class="lbl">EN İYİ TUR SKORU</div><div class="val">'+fastScore+'</div></div>'+
+      '<div class="rx-rescell"><div class="lbl">KONTROL · DOĞRU/TOPLAM</div><div class="val">'+ctrlOk+' <i>/</i> '+ctrlTotal+'</div></div>'+
+    '</div>'+
+    '<div class="rx-badge" style="margin-top:10px">'+ctrlBand+'</div>'+
+    (newBest?'<p class="rx-disclaim" style="color:var(--green)">Kendi rekorunu kırdın (önceki: '+prev+').</p>':'')+
+    '<div class="rx-btnrow">'+
+      '<button class="rx-btn" id="rxGngAgain">Tekrar dene</button>'+
+      '<button class="rx-btn" id="rxGngOther">Diğer testi dene</button>'+
+    '</div>'+
+    '<button class="rx-cta" id="rxGngBridge" style="max-width:360px">Prehab Index’i dene →<small>VÜCUDUN NE KADAR HAZIR?</small></button>'+
+    '<div class="rx-keep">'+
+      '<label><input type="checkbox" id="rxGngKeep"'+(gAllowStore?' checked':'')+'>'+
+        '<span>En iyi Dur-Git skorumu bu cihazda sakla<small>Yalnızca senin tarayıcında tutulur, bize gönderilmez.</small></span></label>'+
+      (gAllowStore?'<button class="rx-revoke" id="rxGngRevoke">Onayı geri çek ve saklanan skoru sil</button>':'')+
+    '</div>'+
+    '<details class="rx-fold" style="margin-top:16px">'+
+      '<summary>HAM VERİLER ↓</summary>'+
+      '<div class="rx-prose" style="font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;line-height:1.9">'+
+        'yeşil tur süreleri: '+gTimes.join(' · ')+' ms<br>'+
+        'kırpılmış ortalama: '+Math.round(mean)+' ms · en hızlı: '+fastest+' ms<br>'+
+        'kırmızı (dur) turları: '+ctrlTotal+' · doğru durdu: '+ctrlOk+' · yanlış dokundu: '+gErrors+'<br>'+
+        'erken (renk gelmeden dokunma): '+gEarlyCount+'<br>'+
+        'skor = 100000 / (süre − cihaz gecikmesi) — REACTO ile aynı ölçek<br>'+
+        'bu verilerin hiçbiri gönderilmez; yalnızca bu cihazda, bu oturumda hesaplanır'+
+      '</div>'+
+    '</details>';
+
+  document.getElementById('rxGngAgain').addEventListener('click',function(e){ e.stopPropagation(); gRestart(); });
+  document.getElementById('rxGngOther').addEventListener('click',function(e){ e.stopPropagation(); showModeSelect(); });
+  document.getElementById('rxGngBridge').addEventListener('click',function(e){
+    e.preventDefault(); e.stopPropagation();
+    var sep=CFG.BRIDGE_URL.indexOf('?')>=0?'&':(CFG.BRIDGE_URL.indexOf('#')>=0?'':'?');
+    window.location.href=CFG.BRIDGE_URL + (sep?sep+'durgit='+score:'');
+  });
+  var gkeep=document.getElementById('rxGngKeep');
+  gkeep.addEventListener('click',function(e){ e.stopPropagation(); });
+  gkeep.addEventListener('change',function(){
+    if(gkeep.checked){ gGrantConsent(); if(score>gBestStored()) gSaveBest(score); showToast('En iyi Dur-Git skorun bu cihazda saklanacak'); }
+    else { gRevokeConsent(); showToast('Onay geri çekildi, saklanan skor silindi'); }
+  });
+  var grv=document.getElementById('rxGngRevoke');
+  if(grv) grv.addEventListener('click',function(e){
+    e.stopPropagation(); gRevokeConsent(); gkeep.checked=false; grv.remove(); showToast('Onay geri çekildi, saklanan skor silindi');
+  });
+
+  main.scrollTop=0;
+  announce('Dur-Git skorun '+score+'. '+band+'. Kontrol: '+ctrlOk+'/'+ctrlTotal+', '+ctrlBand+'.');
+}
+
+/* ---------------------------------------------------------------------
+   11c. TEMPO — ritim tutma testi (REACTO ailesinin 3. testi)
+   REACTO ve Dur-Git "sinyali bekle, sonra dokun" mantığıyla çalışır: uyaran
+   kullanıcıyı bekler. Tempo TERSİNE işler — vuruş sabit bir saatte, kullanıcı
+   ne yaparsa yapsın ilerler; kullanıcı ritme uymaya çalışır. Bu yüzden ayrı
+   bir zamanlama motoru var: her rAF karesinde "şu an kaçıncı vuruş zamanı"
+   diye BAŞLANGIÇTAN İTİBAREN GEÇEN MUTLAK SÜREYE göre hesaplanır — art arda
+   setTimeout zincirlemek yerine bunu tercih etmemizin sebebi, zincirdeki
+   küçük gecikmelerin birikip zamanla ritmi kaydırabilmesi (drift).
+   Skor formülü yok: sonuç doğrudan sapmaların standart sapması (ms) — bu
+   zaten kendi başına dürüst, açıklaması gereksiz bir sayı (küçük = iyi).
+   Veri hiçbir yere gönderilmez (Dur-Git ile aynı ilke).
+   ------------------------------------------------------------------ */
+var tState='idle', tBeatT0=0, tLastFiredIdx=-1, tHits=[], tTotalBeats=0, tRafId=null;
+
+var K_CONSENT_T='reacto_tempo_consent_v1', K_BEST_T='reacto_tempo_best_v1';
+var tAllowStore = rawStore.get(K_CONSENT_T)==='1';
+function tBestStored(){ if(!tAllowStore) return 0; return parseInt(rawStore.get(K_BEST_T)||'0',10)||0; }
+function tSaveBest(v){ if(tAllowStore) rawStore.set(K_BEST_T,String(v)); }
+function tRevokeConsent(){ tAllowStore=false; rawStore.del(K_CONSENT_T); rawStore.del(K_BEST_T); }
+function tGrantConsent(){ tAllowStore=true; rawStore.set(K_CONSENT_T,'1'); }
+
+/* Küçük sapma = iyi; bu yüzden eşikler artan sırada ve "sd bu eşiğin
+   altında/eşitse" diye kontrol edilir — rating()/ctrlRating()'in tersi. */
+var TEMPO_BANDS=[[20,'METRONOM GİBİ'],[35,'SIKI RİTİM'],[55,'DENGELİ'],[80,'SALLANTILI']];
+function tempoRating(sd){
+  for(var i=0;i<TEMPO_BANDS.length;i++){ if(sd<=TEMPO_BANDS[i][0]) return TEMPO_BANDS[i][1]; }
+  return 'SERBEST STİL';
+}
+function tempoScalePct(sd){ return Math.max(0,Math.min(100, 100-(sd-15)/(100-15)*100)); }
+
+function tDotsHTML(){
+  var h='<div class="rx-rounds" aria-hidden="true">',i;
+  for(i=0;i<CFG.T_ROUNDS;i++){
+    var realIdx=CFG.T_PRACTICE+i;
+    var cls='rx-dot';
+    if(tHits[realIdx]!==undefined) cls+=' is-done';
+    else if(realIdx<tLastFiredIdx) cls+=' is-early';   /* sıradaki vuruş geldi, bu yakalanamadı */
+    h+='<span class="'+cls+'"></span>';
+  }
+  return h+'</div>';
+}
+
+function showTempoIntro(){
+  activeMode='tempo';
+  tState='intro'; setPhase(null); setGPhase(null); stage.classList.add('is-static'); clearAll();
+  var best=tBestStored();
+  content.innerHTML=
+    '<div class="rx-intro">'+
+      '<button class="rx-backlink" id="rxBack3">← Testler</button>'+
+      '<div class="rx-eyebrow">REACTO · TEMPO</div>'+
+      '<h2>Tempo: ritim testi</h2>'+
+      '<p class="rx-lede">'+CFG.T_PRACTICE+' alışma vuruşu, sonra '+CFG.T_ROUNDS+' ölçülen vuruş. Yaklaşık 20 saniye.</p>'+
+      '<p class="rx-key"><span class="rx-swatch w-blu"></span>Düzenli aralıklarla bir <b class="c-blu">nabız</b> göreceksin;<br>tam o anda dokun, kendi hızını değil ritmi tut.</p>'+
+      '<button class="rx-cta" id="rxTempoStart">Başla →<small>'+CFG.T_PRACTICE+' ALIŞMA + '+CFG.T_ROUNDS+' VURUŞ · ~20 SANİYE</small></button>'+
+      '<p class="rx-disclaim">Eğlence ve merak amaçlıdır; tanı koymaz.'+(best?' En iyi tutarlılığın: <b>±'+best+' ms</b>':'')+'</p>'+
+      '<details class="rx-fold">'+
+        '<summary>NASIL OYNANIR ↓</summary>'+
+        '<ul class="rx-steps">'+
+          '<li><b>01</b><span>Önce '+CFG.T_PRACTICE+' alışma vuruşu; ölçülmez, ritmi hissetmen içindir.</span></li>'+
+          '<li><b>02</b><span>Nabız sabit aralıklarla atar; sen beklesen de vuruş durmaz, kendi saatinde ilerler.</span></li>'+
+          '<li><b>03</b><span>Her vuruşta tam o anda dokun (masaüstünde Boşluk). Erken ya da geç kalman kaydedilir.</span></li>'+
+          '<li><b>04</b><span>Bir vuruşu tamamen kaçırırsan sorun değil — nabız beklemeden devam eder.</span></li>'+
+          '<li><b>05</b><span>Skor bir hız değil: kaç vuruşu yakaladığın ve dokunuşlarının ritimden ne kadar saptığı (ms cinsinden, ne kadar az o kadar iyi).</span></li>'+
+        '</ul>'+
+      '</details>'+
+      '<details class="rx-fold">'+
+        '<summary>NEDEN ÖLÇÜYORUZ ↓</summary>'+
+        '<div class="rx-prose">'+
+          '<p>REACTO ve Dur-Git bir uyarana ne kadar hızlı tepki verdiğini ölçer. Tempo farklı bir beceriyi ölçer: <b>öngörü</b> — sabit bir ritmi önceden kestirip ona uyum sağlama. Müzikte, dansta, takım sporlarında (aynı anda hareket etme, pas zamanlaması) kullanılan bir beceridir.</p>'+
+          '<p>Sonuç olarak tek bir "hız" sayısı değil, dokunuşlarının ritimden sapmasının <b>tutarlılığı</b> (standart sapma, ms) verilir — küçük olması iyi, sıfıra ne kadar yakınsa o kadar metronom gibisin demektir.</p>'+
+          '<p><b>Bu da diğerleri gibi eğlence ve merak amaçlıdır; tanı koymaz, klinik bir değerlendirmenin yerini tutmaz.</b></p>'+
+        '</div>'+
+      '</details>'+
+    '</div>';
+
+  content.querySelector('.rx-intro').addEventListener('pointerdown',function(e){ e.stopPropagation(); });
+  document.getElementById('rxTempoStart').addEventListener('click',function(e){
+    e.stopPropagation();
+    beep(1,0.01,0.001);
+    stage.focus({preventScroll:true});
+    countdown(3,'Alışma başlıyor',startTempoRound);
+  });
+  document.getElementById('rxBack3').addEventListener('click',function(e){ e.stopPropagation(); showModeSelect(); });
+  main.scrollTop=0;
+  announce('Tempo ritim testi. Düzenli aralıklarla gelen vuruşa tam zamanında dokun. Başlamak için Başla düğmesine bas.');
+}
+
+function tRenderShell(){
+  content.innerHTML=
+    '<div class="rx-eyebrow" id="tEyebrow">HAZIR OL</div>'+
+    '<div class="rx-tempo-ring" aria-hidden="true"><div class="rx-tempo-dot" id="tDot"></div></div>'+
+    '<div class="rx-word wait" id="tWord">Ritmi tut<span class="rx-pulse" aria-hidden="true"></span></div>'+
+    '<div id="tDotsWrap"></div>';
+}
+
+function startTempoRound(){
+  activeMode='tempo';
+  tState='active'; setPhase(null); setGPhase(null); clearAll();
+  tTotalBeats = CFG.T_PRACTICE + CFG.T_ROUNDS;
+  tHits = new Array(tTotalBeats);
+  tLastFiredIdx = -1;
+  tRenderShell();
+  announce('Vuruşlar başlıyor, düzenli aralıklarla dokun.');
+  /* Küçük bir başlangıç payı: sayaç 0'dan değil biraz ileriden başlar ki
+     ilk vuruş sayfa henüz çizilirken kaçırılmasın. */
+  tBeatT0 = performance.now() + 260;
+  tRafId = requestAnimationFrame(tTempoTick);
+}
+
+function tTempoTick(){
+  if(tState!=='active') return;
+  var elapsed = performance.now() - tBeatT0;
+  if(elapsed>=0){
+    var idx = Math.floor(elapsed / CFG.T_INTERVAL);
+    if(idx>tLastFiredIdx && idx<tTotalBeats){
+      tLastFiredIdx = idx;
+      tFireBeat(idx);
+    }
+    if(idx>=tTotalBeats){
+      /* son vuruştan sonra gecikmiş bir dokunuşu da yakalamak için yarım
+         aralık kadar daha bekle, sonra bitir. */
+      if(elapsed >= tTotalBeats*CFG.T_INTERVAL + CFG.T_INTERVAL*0.5){
+        showTempoFinal();
+        return;
+      }
+    }
+  }
+  tRafId = requestAnimationFrame(tTempoTick);
+}
+
+function tFireBeat(idx){
+  var isPractice = idx<CFG.T_PRACTICE;
+  var dot=document.getElementById('tDot');
+  if(dot){ dot.classList.remove('is-pulse'); void dot.offsetWidth; dot.classList.add('is-pulse'); }
+  beep(760,0.09,0.16); buzz(35);
+  var eb=document.getElementById('tEyebrow');
+  if(eb) eb.textContent = isPractice
+    ? ('ALIŞMA '+(idx+1)+' / '+CFG.T_PRACTICE+' · SAYILMAZ')
+    : ('VURUŞ '+(idx-CFG.T_PRACTICE+1)+' / '+CFG.T_ROUNDS);
+  var dw=document.getElementById('tDotsWrap');
+  if(dw) dw.innerHTML = isPractice ? '' : tDotsHTML();
+  if(idx===CFG.T_PRACTICE) announce('Alışma bitti, ölçülen vuruşlar başlıyor.');
+}
+
+function tRecordTap(){
+  var elapsed = performance.now() - tBeatT0;
+  if(elapsed<0) return;                                /* nabız daha başlamadı */
+  var idx = Math.round(elapsed/CFG.T_INTERVAL);
+  if(idx<0 || idx>=tTotalBeats) return;
+  if(tHits[idx]!==undefined) return;                    /* bu vuruşa zaten bir dokunuş sayıldı */
+  var dev = elapsed - idx*CFG.T_INTERVAL;
+  if(Math.abs(dev) > CFG.T_INTERVAL*0.4) return;         /* ritimle ilgisi yok, sayma */
+  tHits[idx]=dev;
+  var dot=document.getElementById('tDot');
+  if(dot){ dot.classList.add('is-hit'); setTimeout(function(){ if(dot) dot.classList.remove('is-hit'); },150); }
+  if(idx>=CFG.T_PRACTICE){
+    var dw=document.getElementById('tDotsWrap');
+    if(dw) dw.innerHTML = tDotsHTML();
+  }
+}
+
+function showTempoFinal(){
+  tState='finished'; clearAll(); stage.classList.add('is-static');
+
+  var devs=[];
+  for(var i=CFG.T_PRACTICE;i<tTotalBeats;i++){ if(tHits[i]!==undefined) devs.push(tHits[i]); }
+  var hitCount=devs.length, missCount=CFG.T_ROUNDS-hitCount;
+
+  if(devs.length<2){
+    content.innerHTML=
+      '<div class="rx-eyebrow">SONUÇ</div><h2>Yeterince vuruş yakalanmadı.</h2>'+
+      '<p>Nabzı dinle, tam o anda dokun — sen beklesen de vuruş durmuyor.</p>'+
+      '<button class="rx-cta" id="rxTempoAgain">Tekrar dene →</button>';
+    document.getElementById('rxTempoAgain').addEventListener('click',function(e){ e.stopPropagation(); tRestart(); });
+    announce('Sonuç alınamadı, yeterince vuruş yakalanmadı.');
+    return;
+  }
+
+  var n=devs.length;
+  var mean=devs.reduce(function(a,b){return a+b;},0)/n;
+  var variance = n>1 ? devs.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/(n-1) : 0;
+  var sd=Math.sqrt(variance);
+  var sdR=Math.round(sd);
+  var band=tempoRating(sdR);
+  var prev=tBestStored();
+  var newBest = prev>0 && sdR<prev;
+  if(prev===0 || sdR<prev) tSaveBest(sdR);
+  var biasWord = mean>4 ? (Math.round(mean)+' ms geç') : mean<-4 ? (Math.round(Math.abs(mean))+' ms erken') : 'tam zamanında';
+
+  content.innerHTML=
+    '<div class="rx-eyebrow">TEMPO SONUCUN</div>'+
+    '<div class="rx-ms">±'+sdR+'<i> ms</i></div>'+
+    '<div class="rx-badge">'+band+'</div>'+
+    '<div class="rx-scale" aria-hidden="true">'+
+      '<div class="rx-scale-bar"><span class="rx-scale-pin" style="left:'+tempoScalePct(sdR).toFixed(1)+'%"></span></div>'+
+      '<div class="rx-scale-lbl"><span>DAĞINIK</span><span>METRONOM GİBİ</span></div>'+
+    '</div>'+
+    '<div class="rx-resgrid">'+
+      '<div class="rx-rescell"><div class="lbl">YAKALAMA</div><div class="val">'+hitCount+' <i>/</i> '+CFG.T_ROUNDS+'</div></div>'+
+      '<div class="rx-rescell"><div class="lbl">ORTALAMA</div><div class="val" style="font-size:16px">'+biasWord+'</div></div>'+
+    '</div>'+
+    (newBest?'<p class="rx-disclaim" style="color:var(--green)">Kendi rekorunu kırdın (önceki: ±'+prev+' ms).</p>':'')+
+    '<div class="rx-btnrow">'+
+      '<button class="rx-btn" id="rxTempoAgain">Tekrar dene</button>'+
+      '<button class="rx-btn" id="rxTempoOther">Diğer testi dene</button>'+
+    '</div>'+
+    '<button class="rx-cta" id="rxTempoBridge" style="max-width:360px">Prehab Index’i dene →<small>VÜCUDUN NE KADAR HAZIR?</small></button>'+
+    '<div class="rx-keep">'+
+      '<label><input type="checkbox" id="rxTempoKeep"'+(tAllowStore?' checked':'')+'>'+
+        '<span>En iyi Tempo skorumu bu cihazda sakla<small>Yalnızca senin tarayıcında tutulur, bize gönderilmez.</small></span></label>'+
+      (tAllowStore?'<button class="rx-revoke" id="rxTempoRevoke">Onayı geri çek ve saklanan skoru sil</button>':'')+
+    '</div>'+
+    '<details class="rx-fold" style="margin-top:16px">'+
+      '<summary>HAM VERİLER ↓</summary>'+
+      '<div class="rx-prose" style="font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;line-height:1.9">'+
+        'sapmalar (ms, − erken / + geç): '+devs.map(function(d){return Math.round(d);}).join(' · ')+'<br>'+
+        'ortalama sapma: '+mean.toFixed(1)+' ms · standart sapma: '+sd.toFixed(1)+' ms<br>'+
+        'yakalanan: '+hitCount+' / '+CFG.T_ROUNDS+' · kaçırılan: '+missCount+'<br>'+
+        'vuruş aralığı: '+CFG.T_INTERVAL+' ms · kabul penceresi: ±'+Math.round(CFG.T_INTERVAL*0.4)+' ms<br>'+
+        'skor = standart sapma; formül yok, doğrudan bu sayı — küçük olması iyi<br>'+
+        'bu verilerin hiçbiri gönderilmez; yalnızca bu cihazda, bu oturumda hesaplanır'+
+      '</div>'+
+    '</details>';
+
+  document.getElementById('rxTempoAgain').addEventListener('click',function(e){ e.stopPropagation(); tRestart(); });
+  document.getElementById('rxTempoOther').addEventListener('click',function(e){ e.stopPropagation(); showModeSelect(); });
+  document.getElementById('rxTempoBridge').addEventListener('click',function(e){
+    e.preventDefault(); e.stopPropagation();
+    var sep=CFG.BRIDGE_URL.indexOf('?')>=0?'&':(CFG.BRIDGE_URL.indexOf('#')>=0?'':'?');
+    window.location.href=CFG.BRIDGE_URL + (sep?sep+'tempo='+sdR:'');
+  });
+  var tkeep=document.getElementById('rxTempoKeep');
+  tkeep.addEventListener('click',function(e){ e.stopPropagation(); });
+  tkeep.addEventListener('change',function(){
+    if(tkeep.checked){ tGrantConsent(); if(prev===0||sdR<prev) tSaveBest(sdR); showToast('En iyi Tempo skorun bu cihazda saklanacak'); }
+    else { tRevokeConsent(); showToast('Onay geri çekildi, saklanan skor silindi'); }
+  });
+  var trv=document.getElementById('rxTempoRevoke');
+  if(trv) trv.addEventListener('click',function(e){
+    e.stopPropagation(); tRevokeConsent(); tkeep.checked=false; trv.remove(); showToast('Onay geri çekildi, saklanan skor silindi');
+  });
+
+  main.scrollTop=0;
+  announce('Tempo sonucun: sapmaların standart sapması '+sdR+' milisaniye. '+band+'. '+hitCount+' bölü '+CFG.T_ROUNDS+' vuruş yakalandı.');
+}
+
+function tRestart(){
+  stage.focus({preventScroll:true});
+  countdown(3,'HAZIR OL',startTempoRound);
+}
+
+/* ---------------------------------------------------------------------
+   11d. RADAR — dönen ibre, hedef dilim testi (REACTO ailesinin 4. testi)
+   Fikrin kaynağı: "araba silüeti" konseptinin dairesel/döngüsel hâli.
+   İbre sabit açısal hızla sürekli döner (hiç durmaz); her turda hedef
+   dilim yeni, rastgele bir açıda belirir. İbre dilimin İÇİNDEYKEN
+   dokunmak isabet sayılır. Tempo'daki gibi mutlak zamana göre çalışır —
+   setTimeout zinciri değil, sürekli rAF + geçen süreden hesaplanan açı —
+   böylece dönüş asla kaymaz (drift).
+   Skor yine Tempo'nun izinden gider: tek bir hız sayısı yok; isabetlerin
+   dilim MERKEZİNE göre açısal sapması ms'ye çevrilip standart sapması
+   alınır (küçük olması iyi). Ayrıca bilinçli bir fark: turda önceden
+   HİÇBİR uyarıcı ses yok — yalnızca dokunuşta geri bildirim var. Aksi
+   halde sesi sayarak, ekrana hiç bakmadan oynamak mümkün olurdu; bu da
+   tam olarak ölçmeye çalıştığımız görsel izleme/öngörü becerisini
+   geçersiz kılardı.
+   Dilim içinde ama merkezde olmayan bir dokunuş yine isabettir (Dur-Git'in
+   ikili doğru/yanlış mantığına yakın, görünen dilim = kabul kriteri);
+   sapma ayrıca hassasiyet ölçer (Tempo'nun sürekliliğine yakın). Dilimin
+   dışındaki dokunuşlar "gereksiz dokunuş" olarak sayılır ama turu
+   kaybettirmez — ibre geri gelmeyeceği için o tur kaçmış sayılır, ancak
+   ibre hiç durmadığı için bir SONRAKİ tur her zaman yeni bir şanstır.
+   Veri hiçbir yere gönderilmez (diğerleriyle aynı ilke).
+   ------------------------------------------------------------------ */
+var rState='idle', rBeatT0=0, rLastLapIdx=-1, rHits=[], rWild=0, rWedgeCenters=[], rTotalLaps=0, rRafId=null;
+
+var K_CONSENT_R='reacto_radar_consent_v1', K_BEST_R='reacto_radar_best_v1';
+var rAllowStore = rawStore.get(K_CONSENT_R)==='1';
+function rBestStored(){ if(!rAllowStore) return 0; return parseInt(rawStore.get(K_BEST_R)||'0',10)||0; }
+function rSaveBest(v){ if(rAllowStore) rawStore.set(K_BEST_R,String(v)); }
+function rRevokeConsent(){ rAllowStore=false; rawStore.del(K_CONSENT_R); rawStore.del(K_BEST_R); }
+function rGrantConsent(){ rAllowStore=true; rawStore.set(K_CONSENT_R,'1'); }
+
+/* Küçük sapma = iyi; Tempo'daki TEMPO_BANDS ile aynı mantık, yalnızca
+   dilim penceresi dar olduğu için eşikler orantılı küçültüldü. */
+var RADAR_BANDS=[[10,'LAZER GİBİ'],[18,'KESKİN NİŞANCI'],[28,'DENGELİ'],[45,'DAĞINIK']];
+function radarRating(sd){
+  for(var i=0;i<RADAR_BANDS.length;i++){ if(sd<=RADAR_BANDS[i][0]) return RADAR_BANDS[i][1]; }
+  return 'SERBEST ATIŞ';
+}
+function radarScalePct(sd){ return Math.max(0,Math.min(100, 100-(sd-5)/(60-5)*100)); }
+
+function rDotsHTML(){
+  var h='<div class="rx-rounds" aria-hidden="true">',i;
+  for(i=0;i<CFG.R_ROUNDS;i++){
+    var realIdx=CFG.R_PRACTICE+i;
+    var cls='rx-dot';
+    if(rHits[realIdx]!==undefined) cls+=' is-done';
+    else if(realIdx<rLastLapIdx) cls+=' is-early';   /* sıradaki tur geldi, bu yakalanamadı */
+    h+='<span class="'+cls+'"></span>';
+  }
+  return h+'</div>';
+}
+
+/* 0° = saat 12 yönü (yukarı), açı SAAT YÖNÜNDE artar — SVG'nin yerleşik
+   rotate(açı,cx,cy) dönüşümüyle ve CSS rotate(Ndeg) ile aynı yön. */
+function rPolar(cx,cy,rad,angleDeg){
+  var t=(angleDeg-90)*Math.PI/180;
+  return { x:(cx+rad*Math.cos(t)).toFixed(2), y:(cy+rad*Math.sin(t)).toFixed(2) };
+}
+function rWedgePath(centerDeg){
+  var half=CFG.R_WEDGE_DEG/2, r=92, cx=100, cy=100;
+  var p0=rPolar(cx,cy,r,centerDeg-half), p1=rPolar(cx,cy,r,centerDeg+half);
+  var large=CFG.R_WEDGE_DEG>180?1:0;
+  return 'M'+cx+','+cy+' L'+p0.x+','+p0.y+' A'+r+','+r+' 0 '+large+' 1 '+p1.x+','+p1.y+' Z';
+}
+/* İki açı arasındaki İMZALI en kısa fark, 0°/360° sınırını doğru sarar.
+   (a-b+540)%360 JS'de negatif kalabileceğinden bir tur daha normalize edilir. */
+function rAngleDiff(a,b){ return ((a-b+540)%360+360)%360-180; }
+
+function showRadarIntro(){
+  activeMode='radar';
+  rState='intro'; setPhase(null); setGPhase(null); stage.classList.add('is-static'); clearAll();
+  var best=rBestStored();
+  content.innerHTML=
+    '<div class="rx-intro">'+
+      '<button class="rx-backlink" id="rxBack4">← Testler</button>'+
+      '<div class="rx-eyebrow">REACTO · RADAR</div>'+
+      '<h2>Radar: isabet testi</h2>'+
+      '<p class="rx-lede">'+CFG.R_PRACTICE+' alışma turu, sonra '+CFG.R_ROUNDS+' ölçülen tur. Yaklaşık 35 saniye.</p>'+
+      '<p class="rx-key"><span class="rx-swatch w-vio"></span>İbre sürekli döner; her turda <b class="c-vio">hedef dilim</b> yeni bir açıda belirir;<br>ibre dilimin içindeyken dokun.</p>'+
+      '<button class="rx-cta" id="rxRadarStart">Başla →<small>'+CFG.R_PRACTICE+' ALIŞMA + '+CFG.R_ROUNDS+' TUR · ~35 SANİYE</small></button>'+
+      '<p class="rx-disclaim">Eğlence ve merak amaçlıdır; tanı koymaz.'+(best?' En iyi isabetin: <b>±'+best+' ms</b>':'')+'</p>'+
+      '<details class="rx-fold">'+
+        '<summary>NASIL OYNANIR ↓</summary>'+
+        '<ul class="rx-steps">'+
+          '<li><b>01</b><span>Önce '+CFG.R_PRACTICE+' alışma turu; ölçülmez, mekanizmayı görmen içindir.</span></li>'+
+          '<li><b>02</b><span>İbre sabit hızda döner ve hiç durmaz; her turda mor dilim yeni bir açıda belirir.</span></li>'+
+          '<li><b>03</b><span>İbre dilimin İÇİNDEYKEN dokun (masaüstünde <b>Boşluk</b>). Ne kadar merkeze yakınsa o kadar isabetli.</span></li>'+
+          '<li><b>04</b><span>Bir turu kaçırırsan sorun değil — ibre durmaz, sıradaki tur yeni bir şans.</span></li>'+
+          '<li><b>05</b><span>Dilimin dışında dokunursan sayılmaz; turda önceden hiçbir ses ipucu da yok, gözünü ibreden ayırma.</span></li>'+
+        '</ul>'+
+      '</details>'+
+      '<details class="rx-fold">'+
+        '<summary>NEDEN ÖLÇÜYORUZ ↓</summary>'+
+        '<div class="rx-prose">'+
+          '<p>REACTO ve Dur-Git bir uyarana tepki hızını, Tempo sabit bir ritmi tutmayı ölçer. Radar farklı bir beceriyi ölçer: hareket eden bir şeyin ne zaman hedefe varacağını önceden kestirip tam o anda tepki verme — topa vurma, yakalama, kaleci refleksi gibi becerilerin temelinde yatan "isabet zamanlaması".</p>'+
+          '<p>Bilerek sessiz bırakıldı: turda önceden hiçbir ses ipucu yok, yalnızca dokunuşunda kısa bir geri bildirim var. Amaç sesi sayarak değil, ibreyi gözle takip ederek oynaman.</p>'+
+          '<p><b>Bu da diğerleri gibi eğlence ve merak amaçlıdır; tanı koymaz, klinik bir değerlendirmenin yerini tutmaz.</b></p>'+
+        '</div>'+
+      '</details>'+
+    '</div>';
+
+  content.querySelector('.rx-intro').addEventListener('pointerdown',function(e){ e.stopPropagation(); });
+  document.getElementById('rxRadarStart').addEventListener('click',function(e){
+    e.stopPropagation();
+    beep(1,0.01,0.001);
+    stage.focus({preventScroll:true});
+    countdown(3,'Alışma başlıyor',startRadarRound);
+  });
+  document.getElementById('rxBack4').addEventListener('click',function(e){ e.stopPropagation(); showModeSelect(); });
+  main.scrollTop=0;
+  announce('Radar isabet testi. Sürekli dönen ibre hedef dilimin içine girdiğinde dokun. Başlamak için Başla düğmesine bas.');
+}
+
+function rRenderShell(){
+  content.innerHTML=
+    '<div class="rx-eyebrow" id="rEyebrow">HAZIR OL</div>'+
+    '<div class="rx-radar-wrap"><svg class="rx-radar-dial" viewBox="0 0 200 200" aria-hidden="true">'+
+      '<circle class="rx-radar-track" cx="100" cy="100" r="92"></circle>'+
+      '<path class="rx-radar-wedge is-new" id="rWedge" d=""></path>'+
+      '<line class="rx-radar-needle" id="rNeedle" x1="100" y1="100" x2="100" y2="14"></line>'+
+      '<circle class="rx-radar-hub" cx="100" cy="100" r="5"></circle>'+
+    '</svg></div>'+
+    '<div class="rx-word wait" id="rWord">Dilimi yakala<span class="rx-pulse" aria-hidden="true"></span></div>'+
+    '<div id="rDotsWrap"></div>';
+}
+
+function startRadarRound(){
+  activeMode='radar';
+  rState='active'; setPhase(null); setGPhase(null); clearAll();
+  rTotalLaps = CFG.R_PRACTICE + CFG.R_ROUNDS;
+  rHits = new Array(rTotalLaps);
+  rWild = 0;
+  rLastLapIdx = -1;
+  rWedgeCenters = [];
+  for(var i=0;i<rTotalLaps;i++) rWedgeCenters.push(Math.floor(Math.random()*360));
+  rRenderShell();
+  announce('İbre dönmeye başlıyor, hedef dilim içindeyken dokun.');
+  /* Tempo'daki gibi küçük bir başlangıç payı: ibre 0'dan değil biraz
+     ileriden başlar ki sayfa henüz çizilirken ilk tur kaçmasın. */
+  rBeatT0 = performance.now() + 260;
+  rRafId = requestAnimationFrame(rTick);
+}
+
+function rNewLap(idx){
+  var isPractice = idx<CFG.R_PRACTICE;
+  var eb=document.getElementById('rEyebrow');
+  if(eb) eb.textContent = isPractice
+    ? ('ALIŞMA '+(idx+1)+' / '+CFG.R_PRACTICE+' · SAYILMAZ')
+    : ('TUR '+(idx-CFG.R_PRACTICE+1)+' / '+CFG.R_ROUNDS);
+  var wedge=document.getElementById('rWedge');
+  if(wedge){
+    wedge.setAttribute('d', rWedgePath(rWedgeCenters[idx]));
+    wedge.classList.remove('is-hit','is-new'); void wedge.offsetWidth;
+    wedge.classList.add('is-new');
+  }
+  var dw=document.getElementById('rDotsWrap');
+  if(dw) dw.innerHTML = isPractice ? '' : rDotsHTML();
+  if(idx===CFG.R_PRACTICE) announce('Alışma bitti, ölçülen turlar başlıyor.');
+}
+
+function rTick(){
+  if(rState!=='active') return;
+  var elapsed = performance.now() - rBeatT0;
+  if(elapsed>=0){
+    var lapIdx = Math.floor(elapsed / CFG.R_LAP_MS);
+    var angle = ((elapsed % CFG.R_LAP_MS) / CFG.R_LAP_MS) * 360;
+    var needle=document.getElementById('rNeedle');
+    if(needle) needle.setAttribute('transform','rotate('+angle.toFixed(2)+',100,100)');
+    if(lapIdx>rLastLapIdx && lapIdx<rTotalLaps){
+      rLastLapIdx = lapIdx;
+      rNewLap(lapIdx);
+    }
+    if(lapIdx>=rTotalLaps){
+      /* son turdan sonra gecikmiş bir dokunuşu da yakalamak için kısa bir
+         pay daha bekle, sonra bitir (Tempo'daki kuyruk payının aynısı). */
+      if(elapsed >= rTotalLaps*CFG.R_LAP_MS + CFG.R_LAP_MS*0.15){
+        showRadarFinal();
+        return;
+      }
+    }
+  }
+  rRafId = requestAnimationFrame(rTick);
+}
+
+function rRecordTap(){
+  var elapsed = performance.now() - rBeatT0;
+  if(elapsed<0) return;                                 /* ibre daha başlamadı */
+  var lapIdx = Math.floor(elapsed / CFG.R_LAP_MS);
+  if(lapIdx<0 || lapIdx>=rTotalLaps) return;
+  if(rHits[lapIdx]!==undefined) return;                  /* bu tur zaten isabetliydi */
+  var angle = ((elapsed % CFG.R_LAP_MS) / CFG.R_LAP_MS) * 360;
+  var dev = rAngleDiff(angle, rWedgeCenters[lapIdx]);      /* derece cinsinden sapma */
+  var needle=document.getElementById('rNeedle'), wedge=document.getElementById('rWedge');
+  if(Math.abs(dev) <= CFG.R_WEDGE_DEG/2){
+    var msPerDeg = CFG.R_LAP_MS/360;
+    rHits[lapIdx] = dev*msPerDeg;
+    beep(660,0.07,0.09); buzz(20);
+    if(needle){ needle.classList.add('is-hit'); setTimeout(function(){ if(needle) needle.classList.remove('is-hit'); },150); }
+    if(wedge) wedge.classList.add('is-hit');
+    if(lapIdx>=CFG.R_PRACTICE){
+      var dw=document.getElementById('rDotsWrap');
+      if(dw) dw.innerHTML = rDotsHTML();
+    }
+  } else {
+    rWild++;
+    beep(220,0.08,0.09);
+    if(needle){ needle.classList.add('is-wild'); setTimeout(function(){ if(needle) needle.classList.remove('is-wild'); },150); }
+  }
+}
+
+function showRadarFinal(){
+  rState='finished'; clearAll(); stage.classList.add('is-static');
+
+  var devs=[];
+  for(var i=CFG.R_PRACTICE;i<rTotalLaps;i++){ if(rHits[i]!==undefined) devs.push(rHits[i]); }
+  var hitCount=devs.length, missCount=CFG.R_ROUNDS-hitCount;
+
+  if(devs.length<2){
+    content.innerHTML=
+      '<div class="rx-eyebrow">SONUÇ</div><h2>Yeterince isabet kaydedilmedi.</h2>'+
+      '<p>İbreyi gözle takip et, dilimin içindeyken dokun.</p>'+
+      '<button class="rx-cta" id="rxRadarAgain">Tekrar dene →</button>';
+    document.getElementById('rxRadarAgain').addEventListener('click',function(e){ e.stopPropagation(); rRestart(); });
+    announce('Sonuç alınamadı, yeterince isabet kaydedilmedi.');
+    return;
+  }
+
+  var n=devs.length;
+  var mean=devs.reduce(function(a,b){return a+b;},0)/n;
+  var variance = n>1 ? devs.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/(n-1) : 0;
+  var sd=Math.sqrt(variance);
+  var sdR=Math.round(sd);
+  var band=radarRating(sdR);
+  var prev=rBestStored();
+  var newBest = prev>0 && sdR<prev;
+  if(prev===0 || sdR<prev) rSaveBest(sdR);
+  var biasWord = mean>4 ? (Math.round(mean)+' ms geç') : mean<-4 ? (Math.round(Math.abs(mean))+' ms erken') : 'tam zamanında';
+
+  content.innerHTML=
+    '<div class="rx-eyebrow">RADAR SONUCUN</div>'+
+    '<div class="rx-ms">±'+sdR+'<i> ms</i></div>'+
+    '<div class="rx-badge">'+band+'</div>'+
+    '<div class="rx-scale" aria-hidden="true">'+
+      '<div class="rx-scale-bar"><span class="rx-scale-pin" style="left:'+radarScalePct(sdR).toFixed(1)+'%"></span></div>'+
+      '<div class="rx-scale-lbl"><span>DAĞINIK</span><span>LAZER GİBİ</span></div>'+
+    '</div>'+
+    '<div class="rx-resgrid">'+
+      '<div class="rx-rescell"><div class="lbl">İSABET</div><div class="val">'+hitCount+' <i>/</i> '+CFG.R_ROUNDS+'</div></div>'+
+      '<div class="rx-rescell"><div class="lbl">EĞİLİM</div><div class="val" style="font-size:16px">'+biasWord+'</div></div>'+
+    '</div>'+
+    (newBest?'<p class="rx-disclaim" style="color:var(--green)">Kendi rekorunu kırdın (önceki: ±'+prev+' ms).</p>':'')+
+    '<div class="rx-btnrow">'+
+      '<button class="rx-btn" id="rxRadarAgain">Tekrar dene</button>'+
+      '<button class="rx-btn" id="rxRadarOther">Diğer testi dene</button>'+
+    '</div>'+
+    '<button class="rx-cta" id="rxRadarBridge" style="max-width:360px">Prehab Index’i dene →<small>VÜCUDUN NE KADAR HAZIR?</small></button>'+
+    '<div class="rx-keep">'+
+      '<label><input type="checkbox" id="rxRadarKeep"'+(rAllowStore?' checked':'')+'>'+
+        '<span>En iyi Radar skorumu bu cihazda sakla<small>Yalnızca senin tarayıcında tutulur, bize gönderilmez.</small></span></label>'+
+      (rAllowStore?'<button class="rx-revoke" id="rxRadarRevoke">Onayı geri çek ve saklanan skoru sil</button>':'')+
+    '</div>'+
+    '<details class="rx-fold" style="margin-top:16px">'+
+      '<summary>HAM VERİLER ↓</summary>'+
+      '<div class="rx-prose" style="font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;line-height:1.9">'+
+        'sapmalar (ms, − erken / + geç): '+devs.map(function(d){return Math.round(d);}).join(' · ')+'<br>'+
+        'ortalama sapma: '+mean.toFixed(1)+' ms · standart sapma: '+sd.toFixed(1)+' ms<br>'+
+        'isabet: '+hitCount+' / '+CFG.R_ROUNDS+' · kaçırılan: '+missCount+' · gereksiz dokunuş: '+rWild+'<br>'+
+        'tur süresi: '+CFG.R_LAP_MS+' ms · dilim genişliği: '+CFG.R_WEDGE_DEG+'° (kabul penceresi ±'+Math.round(CFG.R_WEDGE_DEG/2*(CFG.R_LAP_MS/360))+' ms)<br>'+
+        'skor = standart sapma; formül yok, doğrudan bu sayı — küçük olması iyi<br>'+
+        'bu verilerin hiçbiri gönderilmez; yalnızca bu cihazda, bu oturumda hesaplanır'+
+      '</div>'+
+    '</details>';
+
+  document.getElementById('rxRadarAgain').addEventListener('click',function(e){ e.stopPropagation(); rRestart(); });
+  document.getElementById('rxRadarOther').addEventListener('click',function(e){ e.stopPropagation(); showModeSelect(); });
+  document.getElementById('rxRadarBridge').addEventListener('click',function(e){
+    e.preventDefault(); e.stopPropagation();
+    var sep=CFG.BRIDGE_URL.indexOf('?')>=0?'&':(CFG.BRIDGE_URL.indexOf('#')>=0?'':'?');
+    window.location.href=CFG.BRIDGE_URL + (sep?sep+'radar='+sdR:'');
+  });
+  var rkeep=document.getElementById('rxRadarKeep');
+  rkeep.addEventListener('click',function(e){ e.stopPropagation(); });
+  rkeep.addEventListener('change',function(){
+    if(rkeep.checked){ rGrantConsent(); if(prev===0||sdR<prev) rSaveBest(sdR); showToast('En iyi Radar skorun bu cihazda saklanacak'); }
+    else { rRevokeConsent(); showToast('Onay geri çekildi, saklanan skor silindi'); }
+  });
+  var rrv=document.getElementById('rxRadarRevoke');
+  if(rrv) rrv.addEventListener('click',function(e){
+    e.stopPropagation(); rRevokeConsent(); rkeep.checked=false; rrv.remove(); showToast('Onay geri çekildi, saklanan skor silindi');
+  });
+
+  main.scrollTop=0;
+  announce('Radar sonucun: sapmaların standart sapması '+sdR+' milisaniye. '+band+'. '+hitCount+' bölü '+CFG.R_ROUNDS+' tur isabetli.');
+}
+
+function rRestart(){
+  stage.focus({preventScroll:true});
+  countdown(3,'HAZIR OL',startRadarRound);
 }
 
 /* ---------------------------------------------------------------------
@@ -1122,6 +2229,8 @@ function wireResult(score, band, mean, fastest, opponentScore){
   });
 
   document.getElementById('rxAgain').addEventListener('click',function(e){ e.stopPropagation(); restart(); });
+  var otherBtn=document.getElementById('rxOther');
+  if(otherBtn) otherBtn.addEventListener('click',function(e){ e.stopPropagation(); showModeSelect(); });
 
   /* Sıcak koltuk: tek adil düello. İki oyuncu da aynı ekranda, aynı
      dokunmatikte ölçülür; cihaz gecikmesi denklemden çıkar. */
@@ -1300,24 +2409,49 @@ function buildCard(score,band,name,fastest,valid,early,url){
    (WCAG 2.1.1) ve masaüstünde fare şart oluyordu.
    ------------------------------------------------------------------ */
 function tap(){
+  if(activeMode==='gng'){
+    if(gState==='gwait') gEarlyTap();
+    else if(gState==='ggo') gRecordGo();
+    else if(gState==='gno') gCommissionTap();
+    else if(gState==='gfinished'&&actx&&actx.state==='suspended') actx.resume();
+    return;
+  }
+  if(activeMode==='tempo'){
+    if(tState==='active') tRecordTap();
+    else if(tState==='finished'&&actx&&actx.state==='suspended') actx.resume();
+    return;
+  }
+  if(activeMode==='radar'){
+    if(rState==='active') rRecordTap();
+    else if(rState==='finished'&&actx&&actx.state==='suspended') actx.resume();
+    return;
+  }
   if(state==='waiting') earlyTap();
   else if(state==='go') recordTap();
   else if(state==='finished'&&actx&&actx.state==='suspended') actx.resume();
 }
+/* Dört modun da "dokunuşun anlamlı olduğu" fazını tek yerden tanımlar;
+   üç girdi dinleyicisi de (aşağıda) bunu kullanır. */
+function activePhase(){
+  if(activeMode==='gng') return (gState==='gwait'||gState==='ggo'||gState==='gno');
+  if(activeMode==='tempo') return tState==='active';
+  if(activeMode==='radar') return rState==='active';
+  return (state==='waiting'||state==='go');
+}
 stage.addEventListener('pointerdown',function(e){
   if(e.isPrimary===false) return;              /* çoklu dokunuşta yalnız ilk temas */
-  if(state==='waiting'||state==='go') e.preventDefault();
+  if(activePhase()) e.preventDefault();
   tap();
 });
 stage.addEventListener('keydown',function(e){
   if(e.key===' '||e.key==='Spacebar'||e.key==='Enter'){
-    if(state==='waiting'||state==='go'){ e.preventDefault(); tap(); }
+    if(activePhase()){ e.preventDefault(); tap(); }
   }
 });
 /* Sahne odakta değilken de boşluk çalışsın (form alanları hariç). */
 document.addEventListener('keydown',function(e){
   if(e.key!==' '&&e.key!=='Spacebar') return;
-  if(state!=='waiting'&&state!=='go') return;
+  if(!activePhase()) return;
   var t=e.target, tag=t&&t.tagName;
   if(tag==='INPUT'||tag==='TEXTAREA'||tag==='BUTTON'||tag==='SUMMARY'||(t&&t.isContentEditable)) return;
   e.preventDefault(); tap();
@@ -1328,9 +2462,25 @@ document.addEventListener('keydown',function(e){
 var resumePending=false;
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){
-    if(state==='waiting'||state==='go'||state==='countdown'){ resumePending=true; clearAll(); state='paused'; }
+    if(activeMode==='gng'){
+      if(gState==='gwait'||gState==='ggo'||gState==='gno'||gState==='gcountdown'){ gResumePending=true; clearAll(); gState='gpaused'; }
+    } else if(activeMode==='tempo'){
+      /* Tempo mutlak zamana göre ilerler: bilinmeyen bir süre arka planda
+         kaldıktan sonra "kaldığı yerden" devam etmek yanıltıcı olur (kaçan
+         vuruşlar bir anda "geç" sayılır). Bu yüzden diğer iki modun aksine
+         devam ETTİRMEZ, doğrudan giriş ekranına döner. */
+      if(tState==='active'||tState==='countdown'){ clearAll(); showTempoIntro(); }
+    } else if(activeMode==='radar'){
+      /* Aynı Tempo'daki gerekçe: Radar da mutlak zamana göre ilerler, bu
+         yüzden "kaldığı yerden" devam ETTİRMEZ, giriş ekranına döner. */
+      if(rState==='active'||rState==='countdown'){ clearAll(); showRadarIntro(); }
+    } else {
+      if(state==='waiting'||state==='go'||state==='countdown'){ resumePending=true; clearAll(); state='paused'; }
+    }
   } else if(resumePending){
     resumePending=false; countdown(2,'DEVAM');
+  } else if(gResumePending){
+    gResumePending=false; countdown(2,'DEVAM',startGngRound);
   }
 });
 
@@ -1343,7 +2493,7 @@ document.addEventListener('visibilitychange',function(){
    ------------------------------------------------------------------ */
 readChallenge();
 probeRefresh();
-showIntro();
+showEntry();
 window.addEventListener('hashchange',function(){
   if(state==='intro'){ readChallenge(); showIntro(); }
 });
