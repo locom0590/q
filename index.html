@@ -65,6 +65,7 @@
   --green:#93D8A0;
   --blue:#8FA8E8;               /* TEMPO'nun kimliği           7.4:1 */
   --violet:#C39BEB;             /* RADAR'ın kimliği            7.6:1 */
+  --teal:#63D2C3;               /* AKINTI'nın kimliği          9.5:1 */
 
   --t2:#A3AEC2;                /* ikincil metin              6.9:1 */
   --t3:#8792A6;                /* üçüncül, yalnız 16px+      4.8:1 */
@@ -378,6 +379,8 @@ body{
 .rx-modecard.is-blue:hover{border-color:var(--blue)}
 .rx-modecard.is-violet .rx-modecard-eyebrow{color:var(--violet)}
 .rx-modecard.is-violet:hover{border-color:var(--violet)}
+.rx-modecard.is-teal .rx-modecard-eyebrow{color:var(--teal)}
+.rx-modecard.is-teal:hover{border-color:var(--teal)}
 
 /* ---------- TEMPO: sabit ritim, nabız animasyonu ----------
    REACTO/Dur-Git'in "sinyali bekle, sonra dokun" modelinden farklı: burada
@@ -422,6 +425,50 @@ body{
 .rx-key .c-vio{color:var(--violet);font-weight:500}
 .rx-swatch.w-vio{background:var(--violet)}
 
+/* ---------- AKINTI: sürüklenen ok, iki kurallı yön çatışması ----------
+   Diğer dördü "ne zaman" sorusunu sorar (ne zaman dokunmalı, ne zaman
+   durmalı). AKINTI ilk kez "hangi yön" sorusunu sorar; ölçtüğü şey hız
+   değil, kural değiştirebilme esnekliği.
+   Kural ipucu bilerek RENGE değil DOLULUĞA bağlandı: dolu ok / boş ok.
+   Renk körlüğünden bağımsız okunur ve tek bir kimlik rengiyle (teal)
+   idare edilir; ayrıca dolu-boş farkı büyük yüzey farkı yarattığı için
+   göz ucuyla renkten bile hızlı ayırt edilir.
+   Okun konumu her rAF karesinde doğrudan transform'a yazılır (RADAR'daki
+   gerekçenin aynısı: gösterilen konum ile gerçek konum arasında gecikme
+   olursa "hangi yöne gidiyor" sorusu dürüst sorulmamış olur). */
+.rx-ak-lane{
+  position:relative;height:132px;margin:20px auto 0;width:100%;max-width:440px;
+  overflow:hidden;
+}
+.rx-ak-lane::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line-1)}
+.rx-ak-pos{position:absolute;top:50%;left:0;will-change:transform}
+.rx-ak-arrow{display:block;width:clamp(66px,19vw,92px);height:auto}
+.rx-ak-arrow path{fill:var(--teal);stroke:none}
+.rx-ak-arrow.is-hollow path{fill:none;stroke:var(--teal);stroke-width:3.5;stroke-linejoin:round}
+/* Geri bildirimde yalnızca RENK değişir; dolu/boş ayrımı korunur. Aksi
+   halde boş bir ok doğru cevapta dolmuş gibi görünür ve ipucu yalan söyler. */
+.rx-ak-arrow.is-good path{fill:var(--bone);stroke:var(--bone)}
+.rx-ak-arrow.is-bad path{fill:var(--red);stroke:var(--red)}
+.rx-ak-arrow.is-hollow.is-good path{fill:none;stroke:var(--bone)}
+.rx-ak-arrow.is-hollow.is-bad path{fill:none;stroke:var(--red)}
+.rx-ak-arrow.is-bad{animation:rxAkShake .26s ease-in-out}
+@keyframes rxAkShake{0%,100%{translate:0}25%{translate:-7px}75%{translate:7px}}
+.rx-ak-hint{
+  margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  color:var(--t3);min-height:1.2em;
+}
+.rx-ak-hint b{color:var(--teal);font-weight:500;letter-spacing:.16em}
+/* Aktif turda sahne yatay kaydırmayı tarayıcıya kaptırmamalı. */
+.rx-stage.is-swipe{touch-action:none}
+.rx-key .c-teal{color:var(--teal);font-weight:500}
+.rx-swatch.w-teal{background:var(--teal)}
+/* Girişteki dolu/boş ok örnekleri */
+.rx-ak-legend{display:grid;gap:10px;margin:18px auto 0;max-width:300px;text-align:left}
+.rx-ak-legend div{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;font-size:14px;line-height:1.45;color:var(--bone)}
+.rx-ak-legend svg{width:56px;height:auto;display:block}
+.rx-ak-legend .s path{fill:var(--teal)}
+.rx-ak-legend .h path{fill:none;stroke:var(--teal);stroke-width:3.5;stroke-linejoin:round}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
@@ -448,7 +495,7 @@ body{
         <div class="mark">NE KADAR<br><em>HIZLISIN?</em></div>
         <p class="tag">Reaksiyon hızını ve kontrolünü ölç, arkadaşına meydan oku. Kurulum yok, tarayıcıda çalışır.</p>
         <ul>
-          <li><b>01</b><span>Dört kısa test: REACTO (hız), Dur-Git (kontrol), Tempo (ritim), Radar (isabet) — her biri ~20–40 saniye</span></li>
+          <li><b>01</b><span>Beş kısa test: REACTO (hız), Dur-Git (kontrol), Tempo (ritim), Radar (isabet), Akıntı (esneklik) — her biri ~20–40 saniye</span></li>
           <li><b>02</b><span>Skor, uç turlar atılıp ortadaki turların ortalamasından hesaplanır</span></li>
           <li><b>03</b><span>Sonuç cihazında kalır; paylaşmaya sen karar verirsin</span></li>
         </ul>
@@ -493,6 +540,11 @@ var CFG = {
   R_PRACTICE: 3,                  // RADAR: sayılmayan alışma turu
   R_LAP_MS: 2400,                  // RADAR: ibrenin bir tam turu ne kadar sürer (ms)
   R_WEDGE_DEG: 45,                  // RADAR: hedef dilimin açısal genişliği (derece)
+  A_ROUNDS: 16,                      // AKINTI: ölçülen tur (çift olmalı — geçiş/tekrar yarı yarıya dağıtılır)
+  A_PRACTICE: 4,                      // AKINTI: sayılmayan alışma turu
+  A_TRAVEL_MS: 1900,                   // AKINTI: okun şeridi baştan sona geçme süresi = cevap penceresi
+  A_ISI: 420,                           // AKINTI: turlar arası boşluk (ms)
+  A_SWIPE_PX: 26,                        // AKINTI: kaydırma sayılması için gereken yatay mesafe
   SITE: 'locomotion.com.tr/reacto/',   // kartta yazılan kısa adres
   BRIDGE_URL: '/#prehab',    // "Prehab Index'i dene" hedefi
   KVKK_URL: 'https://locomotion.com.tr/kvkk',
@@ -581,7 +633,7 @@ function sendStats(payload){
 var LEGAL =
   '<p><b>KVKK Aydınlatma Metni — REACTO Reaksiyon Testi</b></p>'+
   '<p>Test sırasında ad, soyad, e-posta, telefon gibi kimlik veya iletişim bilgisi <b>toplanmaz</b>. Testi başlatabilmek için bu metni okuyup giriş ekranındaki kutuyu işaretlemeniz istenir; bu yalnızca metni okuyup testin tanı amaçlı olmadığını anladığınızı gösterir — kutuyu işaretlemek başlı başına kişisel veri vermeniz anlamına gelmez. Skorunuzu cihazınızda saklamak ve/veya anonim istatistiklere eklemek ise tamamen ayrı, isteğe bağlı onaylardır; aşağıda anlatılır.</p>'+
-  '<p><b>REACTO ailesindeki her test aynı ilkeyle çalışır.</b> Şu an REACTO (hız), Dur-Git (kontrol), Tempo (ritim) ve Radar (isabet zamanlaması) testleri yayında; dördü de hiçbir kişisel veri toplamadan, tamamen cihazınızda ölçülür. Dur-Git, Tempo ve Radar şu an için anonim istatistik gönderimi de içermez — sonuç yalnızca ekranınızda görünür.</p>'+
+  '<p><b>REACTO ailesindeki her test aynı ilkeyle çalışır.</b> Şu an REACTO (hız), Dur-Git (kontrol), Tempo (ritim), Radar (isabet zamanlaması) ve Akıntı (kural değiştirme) testleri yayında; beşi de hiçbir kişisel veri toplamadan, tamamen cihazınızda ölçülür. Dur-Git, Tempo, Radar ve Akıntı şu an için anonim istatistik gönderimi de içermez — sonuç yalnızca ekranınızda görünür.</p>'+
   '<p><b>Cihazınızda saklama (isteğe bağlı).</b> Yalnızca kutuyu işaretlerseniz en iyi REACTO skorunuz tarayıcınızın yerel depolama alanında, kendi cihazınızda saklanır. Bu veri bize iletilmez. Onayı istediğiniz an bu ekrandaki bağlantıyla geri çekebilirsiniz; geri çektiğinizde saklanan skor da silinir.</p>'+
   '<p><b>Yazı tipleri / yurt dışı aktarım.</b> Bu sayfa görsel kimliği için Google’ın sunucularından (fonts.googleapis.com, fonts.gstatic.com) yazı tipi indirir. Bu bağlantı sayfa açıldığı anda, onayınızdan bağımsız olarak gerçekleşir ve tarayıcınızın IP adresini Google’a iletir. Amaç veri toplamak değil, yazı tipi dosyasını indirmektir; ancak teknik olarak bir yurt dışı aktarımıdır ve bu nedenle burada açıkça belirtilir.</p>'+
   '<p><b>Meydan okuma bağlantısı.</b> Oluşturduğunuz bağlantıda yalnızca yazdığınız takma ad ve skorunuz taşınır. Bu bilgiler Locomotion’a iletilmez ve saklanmaz; bağlantı sizin cihazınızda üretilir, kiminle paylaşacağınıza siz karar verirsiniz. Takma ad zorunlu değildir ve gerçek adınız olmak zorunda değildir.</p>'+
@@ -763,10 +815,15 @@ function clearAll(){
   clearTimeout(gTimerId); clearTimeout(gCdId); cancelAnimationFrame(gRafId); clearTimeout(gNogoTimerId);
   cancelAnimationFrame(tRafId);
   cancelAnimationFrame(rRafId);
+  cancelAnimationFrame(aRafId); clearTimeout(aIsiTimer);
 }
 function setPhase(cls){
   app.classList.remove('is-wait','is-go');
   stage.classList.remove('is-wait','is-go','is-early','is-static');
+  /* Akıntı'nın touch-action:none kilidi her ekran geçişinde burada
+     düşürülür. Yalnızca startAkintiRound onu geri takar; aksi halde mod
+     seçimi gibi bir ekranda kalıp listeyi parmakla kaydırmayı engellerdi. */
+  stage.classList.remove('is-swipe');
   if(cls){ app.classList.add(cls==='is-early'?'is-wait':cls); stage.classList.add(cls); }
 }
 function fmt(ms){ return String(Math.max(0,Math.round(ms))); }
@@ -855,12 +912,12 @@ function showEntry(){
 function showModeSelect(){
   activeMode=null;
   state='modeSelect'; setPhase(null); setGPhase(null); stage.classList.add('is-static'); clearAll();
-  var rBest=bestStored(), gBest=gBestStored(), tBest=tBestStored(), radBest=rBestStored();
+  var rBest=bestStored(), gBest=gBestStored(), tBest=tBestStored(), radBest=rBestStored(), akBest=aBestStored();
   content.innerHTML=
     '<div class="rx-intro">'+
       '<div class="rx-eyebrow">REACTO AİLESİ</div>'+
       '<h2>Hangi testi denemek istersin?</h2>'+
-      '<p class="rx-lede">Dördü de tarayıcıda, kısa sürede biter. Sonuç yalnızca senin ekranında kalır.</p>'+
+      '<p class="rx-lede">Beşi de tarayıcıda, kısa sürede biter. Sonuç yalnızca senin ekranında kalır.</p>'+
       '<div class="rx-modes">'+
         '<button class="rx-modecard" id="rxPickReacto">'+
           '<div class="rx-modecard-eyebrow">KLASİK · ~40 SN</div>'+
@@ -881,25 +938,27 @@ function showModeSelect(){
           (tBest?('<div class="rx-modecard-best">EN İYİ: ±'+tBest+' MS</div>'):'')+
         '</button>'+
         '<button class="rx-modecard is-violet" id="rxPickRadar">'+
-          '<div class="rx-modecard-eyebrow">YENİ · ~35 SN</div>'+
+          '<div class="rx-modecard-eyebrow">~35 SN</div>'+
           '<div class="rx-modecard-title">RADAR</div>'+
           '<div class="rx-modecard-desc">İbre hedefe girince dokun. Ne kadar isabetlisin?</div>'+
           (radBest?('<div class="rx-modecard-best">EN İYİ: ±'+radBest+' MS</div>'):'')+
         '</button>'+
-        '<div class="rx-modecard is-soon" aria-hidden="true">'+
-          '<div class="rx-modecard-eyebrow">YAKINDA</div>'+
-          '<div class="rx-modecard-title">?</div>'+
-          '<div class="rx-modecard-desc">REACTO ailesine yeni testler ekleniyor.</div>'+
-        '</div>'+
+        '<button class="rx-modecard is-teal" id="rxPickAkinti">'+
+          '<div class="rx-modecard-eyebrow">YENİ · ~40 SN</div>'+
+          '<div class="rx-modecard-title">AKINTI</div>'+
+          '<div class="rx-modecard-desc">Kural her tur değişebilir. Ne kadar çabuk uyum sağlıyorsun?</div>'+
+          (akBest!==null?('<div class="rx-modecard-best">EN İYİ: '+akBest+' MS GEÇİŞ BEDELİ</div>'):'')+
+        '</button>'+
       '</div>'+
     '</div>';
   document.getElementById('rxPickReacto').addEventListener('click',function(e){ e.stopPropagation(); showIntro(); });
   document.getElementById('rxPickGng').addEventListener('click',function(e){ e.stopPropagation(); showGngIntro(); });
   document.getElementById('rxPickTempo').addEventListener('click',function(e){ e.stopPropagation(); showTempoIntro(); });
   document.getElementById('rxPickRadar').addEventListener('click',function(e){ e.stopPropagation(); showRadarIntro(); });
+  document.getElementById('rxPickAkinti').addEventListener('click',function(e){ e.stopPropagation(); showAkintiIntro(); });
   content.querySelector('.rx-intro').addEventListener('pointerdown',function(e){ e.stopPropagation(); });
   main.scrollTop=0;
-  announce('Hangi testi denemek istersin? REACTO, Dur-Git, Tempo veya Radar seçebilirsin.');
+  announce('Hangi testi denemek istersin? REACTO, Dur-Git, Tempo, Radar veya Akıntı seçebilirsin.');
 }
 
 function showIntro(){
@@ -965,6 +1024,7 @@ function countdown(from,label,onDone){
   if(activeMode==='gng') gState='gcountdown';
   else if(activeMode==='tempo') tState='countdown';
   else if(activeMode==='radar') rState='countdown';
+  else if(activeMode==='akinti') aState='countdown';
   else state='countdown';
   setPhase(null); setGPhase(null); clearAll();
   var n=from;
@@ -2119,6 +2179,422 @@ function rRestart(){
 }
 
 /* ---------------------------------------------------------------------
+   11e. AKINTI — yön çatışması + kural değiştirme testi (5. test)
+   Ailedeki ilk "hangi yön" testi. Diğer dördü hep "ne zaman" sorar; burada
+   zamanlama değil, ESNEKLİK ölçülür.
+   Mekanik: şeritte bir ok belirir ve bir yöne sürüklenir. İki kural var ve
+   kural her turda değişebilir:
+     DOLU ok  → okun SÜRÜKLENDİĞİ yöne kaydır (akıntı)
+     BOŞ ok   → okun BAKTIĞI yöne kaydır (burun)
+   Turların yarısında iki yön aynıdır (uyumlu), yarısında zıttır (çatışmalı).
+   Turların yarısında kural bir öncekiyle aynıdır (tekrar), yarısında
+   değişmiştir (geçiş).
+   Skor bilinçli olarak "doğru sayısı" ya da "hız" değil, GEÇİŞ BEDELİ:
+   kuralın değiştiği turlardaki ortalama tepki süresi eksi kuralın aynı
+   kaldığı turlardaki ortalama. Ham hız kişiden kişiye çok değişir; iki
+   ortalamanın FARKI ise kişinin kendi hızına göre normalize olduğu için
+   asıl merak edilen şeyi (kuralı bırakıp yenisine geçmek sana neye mal
+   oluyor) çok daha dürüst gösterir. Küçük olması iyi.
+   Bu ölçüm bilişsel psikolojideki klasik "görev değiştirme" (task
+   switching) paradigmasının basitleştirilmiş bir uyarlamasıdır; yöntem
+   literatürde kamuya açıktır, buradaki görsel dil ve puanlama Locomotion'a
+   özgüdür.
+   Kural ipucu renk değil DOLULUK — renk körlüğünden bağımsız okunur.
+   Veri hiçbir yere gönderilmez (diğerleriyle aynı ilke).
+   ------------------------------------------------------------------ */
+var aState='idle', aPlan=[], aIdx=-1, aT0=0, aRafId=null, aIsiTimer=null;
+var aTotal=0, aAnswered=true, aResults=[];
+
+var K_CONSENT_A='reacto_akinti_consent_v1', K_BEST_A='reacto_akinti_best_v1';
+var aAllowStore = rawStore.get(K_CONSENT_A)==='1';
+/* Diğer modlarda "kayıt yok" = 0'dır; burada geçiş bedeli gerçekten 0 ya da
+   negatif çıkabildiği için 0 sentinel olarak kullanılamaz — yokluk null. */
+function aBestStored(){
+  if(!aAllowStore) return null;
+  var v=rawStore.get(K_BEST_A);
+  if(v===null||v==='') return null;
+  var n=parseInt(v,10);
+  return isNaN(n)?null:n;
+}
+function aSaveBest(v){ if(aAllowStore) rawStore.set(K_BEST_A,String(v)); }
+function aRevokeConsent(){ aAllowStore=false; rawStore.del(K_CONSENT_A); rawStore.del(K_BEST_A); }
+function aGrantConsent(){ aAllowStore=true; rawStore.set(K_CONSENT_A,'1'); }
+
+/* Küçük bedel = iyi. Eşikler görev değiştirme literatüründeki tipik
+   büyüklüklerden (yaklaşık 50–200 ms) yola çıkarak seçildi; yine de bu bir
+   eğlence ölçeği, klinik bir norm tablosu değil. */
+var AKINTI_BANDS=[[25,'SU GİBİ'],[60,'ÇEVİK'],[100,'DENGELİ'],[160,'AĞIR ÇEKİM']];
+function akintiRating(cost){
+  for(var i=0;i<AKINTI_BANDS.length;i++){ if(cost<=AKINTI_BANDS[i][0]) return AKINTI_BANDS[i][1]; }
+  return 'TAKILGAN';
+}
+function akintiScalePct(cost){ return Math.max(0,Math.min(100, 100-(cost-0)/220*100)); }
+
+/* Sağa bakan ok. Sola bakan hâli CSS scaleX(-1) ile üretilir. */
+var A_ARROW_D='M68 24 L42 5 L42 17 L4 17 L4 31 L42 31 L42 43 Z';
+function aArrowSVG(cls){
+  return '<svg class="'+cls+'" viewBox="0 0 72 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="'+A_ARROW_D+'"/></svg>';
+}
+
+function aShuffle(arr){
+  for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=arr[i];arr[i]=arr[j];arr[j]=t; }
+  return arr;
+}
+/* Geçiş ve çatışma bayrakları rastgele atılmaz, YARI YARIYA dağıtılıp
+   karıştırılır. Saf rastgelede 16 turda 11'e 5 gibi bir dağılım kolayca
+   çıkar ve geçiş bedeli ölçümü tek taraflı kalırdı. */
+function aMaxRun(flags,val){
+  var best=0,run=0;
+  for(var i=0;i<flags.length;i++){ if(flags[i]===val){ run++; if(run>best)best=run; } else run=0; }
+  return best;
+}
+function aBuildPlan(){
+  var n=CFG.A_PRACTICE+CFG.A_ROUNDS, half=CFG.A_ROUNDS/2, i;
+  var sw=[], cong=[];
+  for(i=0;i<half;i++){ sw.push(true); cong.push(true); }
+  for(i=0;i<half;i++){ sw.push(false); cong.push(false); }
+  /* Kural üst üste 4 turdan fazla aynı kalmasın: uzun bir tekrar serisinde
+     kullanıcı ipucuna bakmayı tamamen bırakır ve testin ölçtüğü şey
+     kaybolur. Art arda 3'ten fazla "geçiş yok" bayrağı buna yol açar. */
+  var guard=0;
+  do{ aShuffle(sw); guard++; } while(aMaxRun(sw,false)>3 && guard<200);
+  aShuffle(cong);
+  var plan=[], prevRule=null;
+  for(i=0;i<n;i++){
+    var isPract=i<CFG.A_PRACTICE;
+    var wantSwitch = isPract ? (Math.random()<0.5) : sw[i-CFG.A_PRACTICE];
+    var wantCong   = isPract ? (Math.random()<0.5) : cong[i-CFG.A_PRACTICE];
+    var rule;
+    if(prevRule===null) rule = Math.random()<0.5?'travel':'point';
+    else rule = wantSwitch ? (prevRule==='travel'?'point':'travel') : prevRule;
+    var travel = Math.random()<0.5?-1:1;
+    plan.push({
+      rule:rule, travel:travel, point: wantCong?travel:-travel,
+      isSwitch: prevRule!==null && rule!==prevRule,
+      congruent: wantCong
+    });
+    prevRule=rule;
+  }
+  return plan;
+}
+
+function aDotsHTML(){
+  var h='<div class="rx-rounds" aria-hidden="true">',i;
+  for(i=0;i<CFG.A_ROUNDS;i++){
+    var res=aResults[CFG.A_PRACTICE+i], cls='rx-dot';
+    if(res) cls += res.correct ? ' is-done' : ' is-early';
+    h+='<span class="'+cls+'"></span>';
+  }
+  return h+'</div>';
+}
+
+function showAkintiIntro(){
+  activeMode='akinti';
+  aState='intro'; setPhase(null); setGPhase(null);
+  stage.classList.add('is-static'); stage.classList.remove('is-swipe'); clearAll();
+  var best=aBestStored();
+  content.innerHTML=
+    '<div class="rx-intro">'+
+      '<button class="rx-backlink" id="rxBack5">← Testler</button>'+
+      '<div class="rx-eyebrow">REACTO · AKINTI</div>'+
+      '<h2>Akıntı: esneklik testi</h2>'+
+      '<p class="rx-lede">'+CFG.A_PRACTICE+' alışma turu, sonra '+CFG.A_ROUNDS+' ölçülen tur. Yaklaşık 40 saniye.</p>'+
+      '<p class="rx-key"><span class="rx-swatch w-teal"></span>Şeritte bir ok belirir ve bir yöne <b class="c-teal">sürüklenir</b>.<br>Hangi yöne kaydıracağını okun dolu mu boş mu olduğu söyler.</p>'+
+      '<div class="rx-ak-legend">'+
+        '<div>'+aArrowSVG('s')+'<span><b>Dolu ok:</b> sürüklendiği yöne kaydır.</span></div>'+
+        '<div>'+aArrowSVG('h')+'<span><b>Boş ok:</b> baktığı yöne kaydır.</span></div>'+
+      '</div>'+
+      '<button class="rx-cta" id="rxAkintiStart">Başla →<small>'+CFG.A_PRACTICE+' ALIŞMA + '+CFG.A_ROUNDS+' TUR · ~40 SANİYE</small></button>'+
+      '<p class="rx-disclaim">Eğlence ve merak amaçlıdır; tanı koymaz.'+(best!==null?' En iyi geçiş bedelin: <b>'+best+' ms</b>':'')+'</p>'+
+      '<details class="rx-fold">'+
+        '<summary>NASIL OYNANIR ↓</summary>'+
+        '<ul class="rx-steps">'+
+          '<li><b>01</b><span>Önce '+CFG.A_PRACTICE+' alışma turu; ölçülmez, kuralı oturtman içindir. Alışmada kural ekranda yazar, ölçülen turlarda yazmaz.</span></li>'+
+          '<li><b>02</b><span>Ok <b>doluysa</b> sürüklendiği yöne, <b>boşsa</b> baktığı yöne kaydır. İki yön çoğu zaman aynı değildir.</span></li>'+
+          '<li><b>03</b><span>Parmağını sağa ya da sola kaydır. Kısa dokunuş da olur: ekranın sağ yarısı sağ, sol yarısı sol demektir.</span></li>'+
+          '<li><b>04</b><span>Masaüstünde <b>←</b> ve <b>→</b> ok tuşları aynı işi görür.</span></li>'+
+          '<li><b>05</b><span>Ok şeridin sonuna varmadan cevapla; varırsa o tur kaçmış sayılır.</span></li>'+
+        '</ul>'+
+      '</details>'+
+      '<details class="rx-fold">'+
+        '<summary>NEDEN ÖLÇÜYORUZ ↓</summary>'+
+        '<div class="rx-prose">'+
+          '<p>Diğer dört test hep aynı soruyu sorar: <b>ne zaman</b>? Ne zaman dokunmalı (REACTO), ne zaman durmalı (Dur-Git), ritmi tutabiliyor musun (Tempo), hareketli hedefi kestirebiliyor musun (Radar). Akıntı ilk kez başka bir şeyi ölçer: aklındaki kuralı bırakıp yenisine geçebilme hızın.</p>'+
+          '<p>Bu yüzden sonucun ham hızın değil, <b>geçiş bedeli</b>: kuralın değiştiği turlardaki ortalaman ile aynı kaldığı turlardaki ortalamanın farkı. Yavaş biri de hızlı biri de düşük bedel çıkarabilir — ölçülen şey senin kendi hızına göre ne kadar takıldığın. Küçük olması iyi.</p>'+
+          '<p>Yöntem, bilişsel psikolojide onlarca yıldır kullanılan <b>görev değiştirme</b> (task switching) paradigmasının basit bir uyarlamasıdır. Antrenmanla gelişip gelişmediği tartışmalıdır; burada bir iddia değil, bir merak ölçüsü olarak duruyor.</p>'+
+          '<p><b>Bu da diğerleri gibi eğlence ve merak amaçlıdır; tanı koymaz, klinik bir değerlendirmenin yerini tutmaz.</b></p>'+
+        '</div>'+
+      '</details>'+
+    '</div>';
+
+  content.querySelector('.rx-intro').addEventListener('pointerdown',function(e){ e.stopPropagation(); });
+  document.getElementById('rxAkintiStart').addEventListener('click',function(e){
+    e.stopPropagation();
+    beep(1,0.01,0.001);
+    stage.focus({preventScroll:true});
+    countdown(3,'Alışma başlıyor',startAkintiRound);
+  });
+  document.getElementById('rxBack5').addEventListener('click',function(e){ e.stopPropagation(); showModeSelect(); });
+  main.scrollTop=0;
+  announce('Akıntı esneklik testi. Dolu okta sürüklendiği yöne, boş okta baktığı yöne kaydır. Başlamak için Başla düğmesine bas.');
+}
+
+function aRenderShell(){
+  content.innerHTML=
+    '<div class="rx-eyebrow" id="aEyebrow">HAZIR OL</div>'+
+    '<div class="rx-ak-lane" id="aLane">'+
+      '<div class="rx-ak-pos" id="aPos" style="opacity:0">'+aArrowSVG('rx-ak-arrow')+'</div>'+
+    '</div>'+
+    '<div class="rx-ak-hint" id="aHint"></div>'+
+    '<div id="aDotsWrap"></div>';
+}
+
+function startAkintiRound(){
+  activeMode='akinti';
+  aState='active'; setPhase(null); setGPhase(null); clearAll();
+  stage.classList.remove('is-static'); stage.classList.add('is-swipe');
+  aPlan=aBuildPlan();
+  aTotal=aPlan.length;
+  aResults=new Array(aTotal);
+  aIdx=-1; aAnswered=true;
+  aRenderShell();
+  announce('Ok şeritte belirecek. Dolu okta sürüklendiği yöne, boş okta baktığı yöne kaydır.');
+  aNextTrial();
+}
+
+function aNextTrial(){
+  if(activeMode!=='akinti'||aState!=='active') return;
+  aIdx++;
+  if(aIdx>=aTotal){ showAkintiFinal(); return; }
+  var tr=aPlan[aIdx], isPractice=aIdx<CFG.A_PRACTICE;
+
+  var eb=document.getElementById('aEyebrow');
+  if(eb) eb.textContent = isPractice
+    ? ('ALIŞMA '+(aIdx+1)+' / '+CFG.A_PRACTICE+' · SAYILMAZ')
+    : ('TUR '+(aIdx-CFG.A_PRACTICE+1)+' / '+CFG.A_ROUNDS);
+
+  /* Alışmada kural yazılı — mekanizmayı öğretmek için. Ölçülen turlarda
+     kaldırılır, yoksa test kuralı okumayı değil yazıyı okumayı ölçerdi. */
+  var hint=document.getElementById('aHint');
+  if(hint) hint.innerHTML = isPractice
+    ? (tr.rule==='travel' ? 'DOLU OK → <b>SÜRÜKLENDİĞİ YÖNE</b>' : 'BOŞ OK → <b>BAKTIĞI YÖNE</b>')
+    : '← KAYDIR →';
+
+  var dw=document.getElementById('aDotsWrap');
+  if(dw) dw.innerHTML = isPractice ? '' : aDotsHTML();
+  if(aIdx===CFG.A_PRACTICE) announce('Alışma bitti, ölçülen turlar başlıyor. Kural artık yazmıyor.');
+
+  var pos=document.getElementById('aPos'), svg=pos&&pos.firstChild;
+  if(!pos||!svg) return;
+  pos.style.transition='none';
+  pos.style.opacity='1';
+  svg.setAttribute('class','rx-ak-arrow'+(tr.rule==='point'?' is-hollow':''));
+  svg.style.transform='scaleX('+tr.point+')';
+
+  aPlaceArrow(0);
+  aAnswered=false;
+  /* Konum ilk kareye BASILDIKTAN sonra saati başlat: kullanıcının okla
+     karşılaştığı gerçek an bu. (REACTO'daki goAt mantığının aynısı.) */
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      if(!aLive()||aAnswered) return;
+      aT0=performance.now();
+      aRafId=requestAnimationFrame(aTick);
+    });
+  });
+}
+
+/* Tur döngüsünün her adımı bunu sorar. activeMode kontrolü şart: kullanıcı
+   tur ortasında başka bir ekrana geçtiğinde aState 'active' kalabilir ve
+   döngü artık var olmayan bir sahneye çizmeye devam ederdi. */
+function aLive(){ return activeMode==='akinti' && aState==='active' && !!document.getElementById('aPos'); }
+
+/* Ok şeridin %12'sinden %88'ine sürüklenir; iki uçta da tamamen görünür
+   kalır, böylece "hangi yöne gidiyor" sorusu ilk kareden itibaren cevaplı. */
+function aPlaceArrow(progress){
+  var lane=document.getElementById('aLane'), pos=document.getElementById('aPos');
+  if(!lane||!pos) return;
+  var tr=aPlan[aIdx]; if(!tr) return;
+  var w=lane.clientWidth, aw=pos.offsetWidth;
+  var from = tr.travel>0 ? w*0.12 : w*0.88;
+  var to   = tr.travel>0 ? w*0.88 : w*0.12;
+  var x = from + (to-from)*progress;
+  pos.style.transform='translate('+(x-aw/2).toFixed(1)+'px,-50%)';
+}
+
+function aTick(){
+  if(!aLive()||aAnswered) return;
+  var progress=(performance.now()-aT0)/CFG.A_TRAVEL_MS;
+  if(progress>=1){ aResolve(0,null); return; }     /* şeridin sonu: kaçtı */
+  aPlaceArrow(progress);
+  aRafId=requestAnimationFrame(aTick);
+}
+
+/* dir: -1 sol, +1 sağ */
+function aAnswer(dir){
+  if(!aLive()||aAnswered||aIdx<0||aIdx>=aTotal) return;
+  var rt=performance.now()-aT0;
+  if(rt<60) return;             /* kare henüz basılmadan gelen girdi: sayma */
+  aResolve(dir,rt);
+}
+
+function aResolve(dir,rt){
+  aAnswered=true;
+  cancelAnimationFrame(aRafId);
+  var tr=aPlan[aIdx];
+  var want = tr.rule==='travel' ? tr.travel : tr.point;
+  var correct = dir!==0 && dir===want;
+  aResults[aIdx]={ rt:rt, correct:correct, timeout:(dir===0),
+                   isSwitch:tr.isSwitch, congruent:tr.congruent, rule:tr.rule, want:want };
+
+  var pos=document.getElementById('aPos'), svg=pos&&pos.firstChild;
+  if(svg){
+    svg.setAttribute('class', svg.getAttribute('class')+(correct?' is-good':' is-bad'));
+  }
+  if(correct){
+    beep(720,0.06,0.09); buzz(18);
+    /* İmza an: doğru cevapta ok kaydırdığın yöne fırlayıp çıkar —
+       jestin sonucu ekranda birebir görünür. */
+    if(pos){
+      var lane=document.getElementById('aLane');
+      var w=lane?lane.clientWidth:320;
+      pos.style.transition='transform .19s cubic-bezier(.4,0,1,1),opacity .19s linear';
+      void pos.offsetWidth;                 /* geçiş 'none'dan geliyor; zorla yeniden akıt */
+      pos.style.transform='translate('+(dir>0? w*1.15 : -w*0.5).toFixed(1)+'px,-50%)';
+      pos.style.opacity='0';
+    }
+  } else {
+    beep(200,0.1,0.09); buzz([12,40,12]);
+    if(pos){
+      pos.style.transition='opacity .22s linear .12s';
+      pos.style.opacity='0';
+    }
+  }
+
+  if(aIdx>=CFG.A_PRACTICE){
+    var dw=document.getElementById('aDotsWrap');
+    if(dw) dw.innerHTML=aDotsHTML();
+  }
+  clearTimeout(aIsiTimer);
+  aIsiTimer=setTimeout(aNextTrial,CFG.A_ISI);
+}
+
+function showAkintiFinal(){
+  aState='finished'; clearAll();
+  stage.classList.add('is-static'); stage.classList.remove('is-swipe');
+
+  var swRT=[], rpRT=[], allRT=[], conRT=[], incRT=[], okCount=0, missCount=0, i, r;
+  for(i=CFG.A_PRACTICE;i<aTotal;i++){
+    r=aResults[i]; if(!r) continue;
+    if(r.timeout){ missCount++; continue; }
+    if(!r.correct) continue;
+    okCount++; allRT.push(r.rt);
+    (r.isSwitch?swRT:rpRT).push(r.rt);
+    (r.congruent?conRT:incRT).push(r.rt);
+  }
+  var wrongCount=CFG.A_ROUNDS-okCount-missCount;
+
+  function avg(a){ return a.length? a.reduce(function(x,y){return x+y;},0)/a.length : 0; }
+
+  if(swRT.length<3||rpRT.length<3){
+    content.innerHTML=
+      '<div class="rx-eyebrow">SONUÇ</div><h2>Yeterince doğru tur kaydedilmedi.</h2>'+
+      '<p>Geçiş bedelini hesaplamak için hem kuralın değiştiği hem de aynı kaldığı turlardan en az üçer doğru gerekiyor. Dolu okta sürüklendiği yöne, boş okta baktığı yöne kaydır.</p>'+
+      '<div class="rx-btnrow">'+
+        '<button class="rx-btn" id="rxAkintiAgain">Tekrar dene</button>'+
+        '<button class="rx-btn" id="rxAkintiOther">Diğer testi dene</button>'+
+      '</div>';
+    document.getElementById('rxAkintiAgain').addEventListener('click',function(e){ e.stopPropagation(); aRestart(); });
+    document.getElementById('rxAkintiOther').addEventListener('click',function(e){ e.stopPropagation(); showModeSelect(); });
+    announce('Sonuç alınamadı, yeterince doğru tur kaydedilmedi.');
+    main.scrollTop=0;
+    return;
+  }
+
+  var swMean=avg(swRT), rpMean=avg(rpRT), cost=Math.round(swMean-rpMean);
+  var band=akintiRating(cost);
+  var accPct=Math.round(okCount/CFG.A_ROUNDS*100);
+  var meanRT=Math.round(avg(allRT));
+  var confCost = (conRT.length&&incRT.length) ? Math.round(avg(incRT)-avg(conRT)) : null;
+
+  /* Kayıt her zaman en az 0: gerçek bedel negatif çıkabilir (gürültü ya da
+     geçiş turunda daha dikkatli olmak), ama "rekor" olarak negatif bir sayı
+     tutmak yanıltıcı olurdu. Ham değer aşağıda olduğu gibi gösterilir. */
+  var storeVal=Math.max(0,cost);
+  var prev=aBestStored();
+  var newBest = prev!==null && storeVal<prev;
+  if(prev===null||storeVal<prev) aSaveBest(storeVal);
+
+  content.innerHTML=
+    '<div class="rx-eyebrow">AKINTI SONUCUN</div>'+
+    '<div class="rx-ms">'+cost+'<i> ms</i></div>'+
+    '<div class="rx-badge">'+band+'</div>'+
+    '<p class="rx-disclaim" style="margin-top:10px">Kural değiştiğinde tepkin bu kadar yavaşlıyor. Küçük olması iyi.</p>'+
+    '<div class="rx-scale" aria-hidden="true">'+
+      '<div class="rx-scale-bar"><span class="rx-scale-pin" style="left:'+akintiScalePct(cost).toFixed(1)+'%"></span></div>'+
+      '<div class="rx-scale-lbl"><span>TAKILGAN</span><span>SU GİBİ</span></div>'+
+    '</div>'+
+    '<div class="rx-resgrid">'+
+      '<div class="rx-rescell"><div class="lbl">DOĞRU</div><div class="val">'+okCount+' <i>/</i> '+CFG.A_ROUNDS+'</div></div>'+
+      '<div class="rx-rescell"><div class="lbl">ORTALAMA TEPKİ</div><div class="val">'+meanRT+' <i>ms</i></div></div>'+
+    '</div>'+
+    (confCost!==null?('<p class="rx-disclaim">Yönler çatıştığında ayrıca <b>'+confCost+' ms</b> kaybediyorsun.</p>'):'')+
+    (accPct<70?'<p class="rx-disclaim" style="color:var(--red)">Doğruluk %'+accPct+'. Bu kadar düşükken geçiş bedeli gürültülü olur — bir tur daha dene.</p>':'')+
+    (newBest?'<p class="rx-disclaim" style="color:var(--green)">Kendi rekorunu kırdın (önceki: '+prev+' ms).</p>':'')+
+    '<div class="rx-btnrow">'+
+      '<button class="rx-btn" id="rxAkintiAgain">Tekrar dene</button>'+
+      '<button class="rx-btn" id="rxAkintiOther">Diğer testi dene</button>'+
+    '</div>'+
+    '<button class="rx-cta" id="rxAkintiBridge" style="max-width:360px">Prehab Index’i dene →<small>VÜCUDUN NE KADAR HAZIR?</small></button>'+
+    '<div class="rx-keep">'+
+      '<label><input type="checkbox" id="rxAkintiKeep"'+(aAllowStore?' checked':'')+'>'+
+        '<span>En iyi Akıntı skorumu bu cihazda sakla<small>Yalnızca senin tarayıcında tutulur, bize gönderilmez.</small></span></label>'+
+      (aAllowStore?'<button class="rx-revoke" id="rxAkintiRevoke">Onayı geri çek ve saklanan skoru sil</button>':'')+
+    '</div>'+
+    '<details class="rx-fold" style="margin-top:16px">'+
+      '<summary>HAM VERİLER ↓</summary>'+
+      '<div class="rx-prose" style="font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;line-height:1.9">'+
+        'kural değişti (geçiş): '+swRT.length+' doğru · ortalama '+Math.round(swMean)+' ms<br>'+
+        'kural aynı (tekrar): '+rpRT.length+' doğru · ortalama '+Math.round(rpMean)+' ms<br>'+
+        'geçiş bedeli = '+Math.round(swMean)+' − '+Math.round(rpMean)+' = '+cost+' ms<br>'+
+        (confCost!==null?('uyumlu turlar: '+Math.round(avg(conRT))+' ms · çatışmalı turlar: '+Math.round(avg(incRT))+' ms · fark: '+confCost+' ms<br>'):'')+
+        'doğru: '+okCount+' · yanlış yön: '+wrongCount+' · kaçan: '+missCount+' (toplam '+CFG.A_ROUNDS+')<br>'+
+        'doğru tur süreleri: '+allRT.map(function(x){return Math.round(x);}).join(' · ')+' ms<br>'+
+        'yalnızca DOĞRU turlar ortalamaya girer; yanlış ve kaçan turlar süreye katılmaz<br>'+
+        '16 tur istatistiksel olarak azdır: bu sayı gerçek bir ölçüm değil, kabaca bir fikirdir<br>'+
+        'cihaz gecikmesi burada çıkarılmaz — iki ortalamanın FARKI alındığı için sadeleşir<br>'+
+        'bu verilerin hiçbiri gönderilmez; yalnızca bu cihazda, bu oturumda hesaplanır'+
+      '</div>'+
+    '</details>';
+
+  document.getElementById('rxAkintiAgain').addEventListener('click',function(e){ e.stopPropagation(); aRestart(); });
+  document.getElementById('rxAkintiOther').addEventListener('click',function(e){ e.stopPropagation(); showModeSelect(); });
+  document.getElementById('rxAkintiBridge').addEventListener('click',function(e){
+    e.preventDefault(); e.stopPropagation();
+    var sep=CFG.BRIDGE_URL.indexOf('?')>=0?'&':(CFG.BRIDGE_URL.indexOf('#')>=0?'':'?');
+    window.location.href=CFG.BRIDGE_URL + (sep?sep+'akinti='+cost:'');
+  });
+  var akeep=document.getElementById('rxAkintiKeep');
+  akeep.addEventListener('click',function(e){ e.stopPropagation(); });
+  akeep.addEventListener('change',function(){
+    if(akeep.checked){ aGrantConsent(); var b=aBestStored(); if(b===null||storeVal<b) aSaveBest(storeVal); showToast('En iyi Akıntı skorun bu cihazda saklanacak'); }
+    else { aRevokeConsent(); showToast('Onay geri çekildi, saklanan skor silindi'); }
+  });
+  var arv=document.getElementById('rxAkintiRevoke');
+  if(arv) arv.addEventListener('click',function(e){
+    e.stopPropagation(); aRevokeConsent(); akeep.checked=false; arv.remove(); showToast('Onay geri çekildi, saklanan skor silindi');
+  });
+
+  main.scrollTop=0;
+  announce('Akıntı sonucun: geçiş bedeli '+cost+' milisaniye. '+band+'. '+okCount+' bölü '+CFG.A_ROUNDS+' tur doğru.');
+}
+
+function aRestart(){
+  stage.focus({preventScroll:true});
+  countdown(3,'HAZIR OL',startAkintiRound);
+}
+
+/* ---------------------------------------------------------------------
    12. SONUÇ EKRANI OLAYLARI + PAYLAŞIM
    ------------------------------------------------------------------ */
 function wireResult(score, band, mean, fastest, opponentScore){
@@ -2426,6 +2902,13 @@ function tap(){
     else if(rState==='finished'&&actx&&actx.state==='suspended') actx.resume();
     return;
   }
+  if(activeMode==='akinti'){
+    /* Akıntı'da "dokunmak" tek başına bir cevap değildir — cevabın yönü
+       var. Bu yüzden burada hiçbir şey yapılmaz; girdi aşağıdaki
+       kaydırma/yön dinleyicilerinde çözülür. */
+    if(aState==='finished'&&actx&&actx.state==='suspended') actx.resume();
+    return;
+  }
   if(state==='waiting') earlyTap();
   else if(state==='go') recordTap();
   else if(state==='finished'&&actx&&actx.state==='suspended') actx.resume();
@@ -2436,6 +2919,7 @@ function activePhase(){
   if(activeMode==='gng') return (gState==='gwait'||gState==='ggo'||gState==='gno');
   if(activeMode==='tempo') return tState==='active';
   if(activeMode==='radar') return rState==='active';
+  if(activeMode==='akinti') return aState==='active';
   return (state==='waiting'||state==='go');
 }
 stage.addEventListener('pointerdown',function(e){
@@ -2443,13 +2927,56 @@ stage.addEventListener('pointerdown',function(e){
   if(activePhase()) e.preventDefault();
   tap();
 });
+/* --- AKINTI: kaydırma + yön girdisi ---------------------------------
+   Kaydırma birincil girdi; ama tek başına bırakılamaz. Yol izleyen bir
+   jest, tek parmakla kaydıramayan kullanıcıyı dışarıda bırakır (WCAG
+   2.5.1), bu yüzden kısa dokunuş da geçerli: dokunulan yarı = cevabın
+   yönü. Klavye için ← / → var.
+   Cevap kaydırma eşiği aşıldığı ANDA verilir, parmak kalkınca değil —
+   niyetin belli olduğu an odur ve tepki süresine kalkma gecikmesi
+   eklenmez. Eşik aşılmadan parmak kalkarsa dokunuş sayılır. */
+var aPtrId=null, aDownX=0, aDownY=0, aDownHalf=0, aSwiped=false;
+stage.addEventListener('pointerdown',function(e){
+  if(activeMode!=='akinti'||aState!=='active'||e.isPrimary===false) return;
+  aPtrId=e.pointerId; aDownX=e.clientX; aDownY=e.clientY; aSwiped=false;
+  var r=stage.getBoundingClientRect();
+  aDownHalf = (e.clientX < r.left + r.width/2) ? -1 : 1;
+  try{ stage.setPointerCapture(e.pointerId); }catch(err){}
+});
+stage.addEventListener('pointermove',function(e){
+  if(activeMode!=='akinti'||aState!=='active'||e.pointerId!==aPtrId||aSwiped) return;
+  var dx=e.clientX-aDownX, dy=e.clientY-aDownY;
+  if(Math.abs(dx)>=CFG.A_SWIPE_PX && Math.abs(dx)>Math.abs(dy)*1.2){
+    aSwiped=true;
+    aAnswer(dx>0?1:-1);
+  }
+});
+stage.addEventListener('pointerup',function(e){
+  if(activeMode!=='akinti'||e.pointerId!==aPtrId) return;
+  var wasSwipe=aSwiped; aPtrId=null; aSwiped=false;
+  if(wasSwipe||aState!=='active') return;
+  aAnswer(aDownHalf);                       /* eşik aşılmadı → dokunulan yarı */
+});
+stage.addEventListener('pointercancel',function(e){
+  if(e.pointerId===aPtrId){ aPtrId=null; aSwiped=false; }
+});
+
 stage.addEventListener('keydown',function(e){
+  if(activeMode==='akinti'&&aState==='active'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+    e.preventDefault(); aAnswer(e.key==='ArrowRight'?1:-1); return;
+  }
   if(e.key===' '||e.key==='Spacebar'||e.key==='Enter'){
     if(activePhase()){ e.preventDefault(); tap(); }
   }
 });
 /* Sahne odakta değilken de boşluk çalışsın (form alanları hariç). */
 document.addEventListener('keydown',function(e){
+  if(activeMode==='akinti'&&aState==='active'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+    var at=e.target, atag=at&&at.tagName;
+    if(at===stage) return;                  /* sahnenin kendi dinleyicisi zaten işledi */
+    if(atag==='INPUT'||atag==='TEXTAREA'||(at&&at.isContentEditable)) return;
+    e.preventDefault(); aAnswer(e.key==='ArrowRight'?1:-1); return;
+  }
   if(e.key!==' '&&e.key!=='Spacebar') return;
   if(!activePhase()) return;
   var t=e.target, tag=t&&t.tagName;
@@ -2474,6 +3001,11 @@ document.addEventListener('visibilitychange',function(){
       /* Aynı Tempo'daki gerekçe: Radar da mutlak zamana göre ilerler, bu
          yüzden "kaldığı yerden" devam ETTİRMEZ, giriş ekranına döner. */
       if(rState==='active'||rState==='countdown'){ clearAll(); showRadarIntro(); }
+    } else if(activeMode==='akinti'){
+      /* Tempo ve Radar'daki gerekçenin aynısı: tur içinde geçen süre tepki
+         süresinin ta kendisi. Arka planda kalan bir sekmeden dönüp "kaldığı
+         yerden" devam etmek o turu devasa bir tepki süresiyle kaydederdi. */
+      if(aState==='active'||aState==='countdown'){ clearAll(); showAkintiIntro(); }
     } else {
       if(state==='waiting'||state==='go'||state==='countdown'){ resumePending=true; clearAll(); state='paused'; }
     }
